@@ -5,6 +5,10 @@ tags:
 
 # Changelog
 
+## 0.55.7 — 2026-11-25
+
+- Move the E2K GI go-live from Tuesday, December 8 to Wednesday, December 9, 2026. Update the countdown, its detail dialog, the December calendar marker, and the associated browser checks.
+
 ## 0.55.6 — 2026-11-25
 
 - Add ICU/ER bedside EGD orders and consent to Procedure documentation, and identify the cancellation use of the existing scheduling pool. Link What’s New directly to both.

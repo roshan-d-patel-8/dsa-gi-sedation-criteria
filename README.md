@@ -17,7 +17,7 @@ On 2026-11-25 Roshan requested publication of the MASH pharmacy referral workflo
 
 On 2026-11-25 Roshan requested the octreotide scheduling clarification in Field Guide → Orders. The patient calls to schedule after the clinician places the CAM Oncology order. The published number is specific to Pleasanton. [Kaiser Permanente Pleasanton adult injection clinic](https://healthy.kaiserpermanente.org/northern-california/facilities/pleasanton-medical-offices-100340/departments/injection-vaccination-dlp-106524)
 
-On 2026-11-05 Roshan explicitly requested the public E2K GI go-live countdown move from November 18 to December 8, 2026. The countdown details and December calendar use the same corrected date. No source attachment is published.
+On 2026-11-25 Roshan moved the public E2K GI go-live from December 8 to Wednesday, December 9, 2026. The countdown, detail dialog and December calendar share the confirmed date.
 
 On 2026-11-05 Roshan explicitly authorized publishing the corrected Choosing Wisely recommendation age bands: 76–79, 80–84 and ≥85, matching the revised workflow PDF. Both 76–79 recommendation groups and their accompanying text are updated; quoted study age groups and patient scripts remain unchanged. No source attachment is published.
 
