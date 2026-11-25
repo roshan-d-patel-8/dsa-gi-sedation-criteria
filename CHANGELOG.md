@@ -5,6 +5,11 @@ tags:
 
 # Changelog
 
+## 0.55.5 — 2026-11-25
+
+- Add the MASH referral SmartPhrase and pharmacy destination to Regional Services & Referrals, with a copyable address in Pool Party. Link What’s New directly to both.
+- The full responsive browser suite, build and section-link checks passed (46 desktop links and 35 distinct destinations at each phone width). Unit tests passed with one source-dependent skip.
+
 ## 0.55.4 — 2026-11-25
 
 - Document how to order octreotide and how patients schedule an injection at the Pleasanton adult injection clinic. Link What’s New directly to the instructions and make the scheduling number tap-to-call.

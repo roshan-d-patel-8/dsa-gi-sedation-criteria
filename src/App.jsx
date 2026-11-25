@@ -1347,6 +1347,7 @@ const communicationPools = [
   { pool: "P DRV GI MA", purpose: "Deer Valley MA inbox" },
   { pool: "P WCR GI ADV", purpose: "Walnut Creek GI Advice RN" },
   { pool: "P NCAL IBD PHARM", purpose: "Regional IBD pharmacy referrals" },
+  { pool: "P NCAL PHARMMASLD", purpose: "MASH pharmacotherapy referrals" },
   { pool: "P NCAL REG THERAPY PLAN", purpose: "Biologic infusion-order renewals" },
   { pool: "P WCR INF RN", purpose: "Walnut Creek infusion RN inbox", referenceOnly: true },
   { pool: "P DRV ONC RN", purpose: "Deer Valley infusion/oncology RN inbox", referenceOnly: true },

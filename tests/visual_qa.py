@@ -1048,13 +1048,14 @@ with sync_playwright() as playwright:
         ("P DRV GI MA", "Deer Valley MA inbox"),
         ("P WCR GI ADV", "Walnut Creek GI Advice RN"),
         ("P NCAL IBD PHARM", "Regional IBD pharmacy referrals"),
+        ("P NCAL PHARMMASLD", "MASH pharmacotherapy referrals"),
         ("P NCAL REG THERAPY PLAN", "Biologic infusion-order renewals"),
         ("P WCR INF RN", "Walnut Creek infusion RN inbox"),
         ("P DRV ONC RN", "Deer Valley infusion/oncology RN inbox"),
         ("P DUB INF RN", "Dublin infusion RN inbox"),
     ]
-    assert pool_party.locator("tbody tr").count() == 9
-    assert pool_party.get_by_role("button").count() == 9
+    assert pool_party.locator("tbody tr").count() == 10
+    assert pool_party.get_by_role("button").count() == len(pool_rows)
     for pool, purpose in pool_rows:
         row = pool_party.locator("tr", has_text=pool)
         assert row.get_by_text(pool, exact=True).is_visible()
@@ -1313,7 +1314,7 @@ with sync_playwright() as playwright:
     assert mobile_email_directory.get_by_role("button", name="Copy dsagimdtimeoffrequests@kp.org to clipboard", exact=True).is_visible()
     mobile_pool_party = mobile.locator(".orientation-pool-party")
     mobile_pool_party.locator("summary").click()
-    assert mobile_pool_party.locator("tbody tr").count() == 9
+    assert mobile_pool_party.locator("tbody tr").count() == 10
     assert mobile_pool_party.locator(".pool-party-body").evaluate("element => element.scrollWidth <= element.clientWidth")
     assert mobile_pool_party.get_by_role("button", name="Copy P NCAL REG THERAPY PLAN to clipboard", exact=True).is_visible()
     mobile_email_directory.scroll_into_view_if_needed()

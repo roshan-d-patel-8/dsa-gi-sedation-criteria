@@ -34,6 +34,11 @@ def assert_arrival(page, key, destinations):
     if 'month' in target:
         months = ['January','February','March','April','May','June','July','August','September','October','November','December']
         expect(page.get_by_role('grid', name=f'{months[target["month"]]} 2026', exact=True)).to_be_visible()
+    if key == 'mash-pharmacy-referral':
+        expect(arrival.locator('code')).to_have_text(['.gimashclindoc', 'P NCAL PHARMMASLD'])
+        expect(arrival).to_contain_text('Elizabeth Truong')
+    if key == 'mash-pharmacy-pool':
+        expect(arrival).to_have_accessible_name('Copy P NCAL PHARMMASLD to clipboard')
     if key == 'octreotide-injections':
         expect(arrival).to_contain_text('CAM Oncology order set')
         expect(arrival).to_contain_text('Pleasanton adult injection clinic requires an appointment for every injection')

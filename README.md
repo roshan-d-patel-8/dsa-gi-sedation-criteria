@@ -11,6 +11,8 @@ A compact, tabbed DSA GI clinical-operations reference. The primary Calendar tab
 
 [Open DSA GI Resources](https://roshan-d-patel-8.github.io/dsa-gi-sedation-criteria/)
 
+On 2026-11-25 Roshan requested publication of the MASH pharmacy referral workflow. Field Guide → Referrals lists the SmartPhrase and routing pool, and Communication → Pool Party provides the copyable pool address. The site publishes the workflow text only.
+
 On 2026-11-25 Roshan requested the octreotide scheduling clarification in Field Guide → Orders. The patient calls to schedule after the clinician places the CAM Oncology order. The published number is specific to Pleasanton. [Kaiser Permanente Pleasanton adult injection clinic](https://healthy.kaiserpermanente.org/northern-california/facilities/pleasanton-medical-offices-100340/departments/injection-vaccination-dlp-106524)
 
 On 2026-11-05 Roshan explicitly requested the public E2K GI go-live countdown move from November 18 to December 8, 2026. The countdown details and December calendar use the same corrected date. No source attachment is published.

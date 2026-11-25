@@ -1,5 +1,26 @@
 [
   {
+    "id": "2026-11-25-mash-pharmacy-referral",
+    "date": "2026-11-25",
+    "title": "MASH pharmacotherapy referrals",
+    "fieldGuideSections": [
+      "Referrals",
+      "Communication"
+    ],
+    "sourceReleases": [
+      "0.55.5"
+    ],
+    "changes": [
+      "Added the referral SmartPhrase for pharmacist evaluation of GLP-1 therapy for MASH and the destination in the HealthConnect pool directory."
+    ],
+    "targets": [
+      [
+        "mash-pharmacy-referral",
+        "mash-pharmacy-pool"
+      ]
+    ]
+  },
+  {
     "id": "2026-11-25-octreotide-injections",
     "date": "2026-11-25",
     "title": "Scheduling octreotide injections",
