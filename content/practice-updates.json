@@ -1,5 +1,24 @@
 [
   {
+    "id": "2026-11-25-octreotide-injections",
+    "date": "2026-11-25",
+    "title": "Scheduling octreotide injections",
+    "fieldGuideSections": [
+      "Orders"
+    ],
+    "sourceReleases": [
+      "0.55.4"
+    ],
+    "changes": [
+      "Added the CAM Oncology order set and the number patients call to schedule an injection in Pleasanton."
+    ],
+    "targets": [
+      [
+        "octreotide-injections"
+      ]
+    ]
+  },
+  {
     "id": "2026-11-06-choosing-wisely-80-plus",
     "date": "2026-11-06",
     "title": "Choosing Wisely: one recommendation for age 80 and older",

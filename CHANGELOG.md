@@ -5,6 +5,11 @@ tags:
 
 # Changelog
 
+## 0.55.4 — 2026-11-25
+
+- Document how to order octreotide and how patients schedule an injection at the Pleasanton adult injection clinic. Link What’s New directly to the instructions and make the scheduling number tap-to-call.
+- The build, full responsive browser suite and section-link checks passed at 1440, 390 and 320 pixels. Unit tests passed with one unavailable source skipped.
+
 ## 0.55.3 — 2026-11-06
 
 - Combine the prior 80–84 and ≥85 Choosing Wisely groups into one ≥80 all-patient recommendation to discontinue surveillance and screening colonoscopies, per Roshan’s explicit consolidation instruction. Keep the documentation note and both 76–79 groups.

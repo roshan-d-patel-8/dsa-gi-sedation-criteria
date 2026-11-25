@@ -1,5 +1,6 @@
 // Stable destination keys are public URLs. Preserve keys when labels/layout change.
 export const updateDestinations = {
+  "octreotide-injections": { label: "Orders: octreotide injections", tab: "orientation", section: "Orders", selector: "#octreotide-injections" },
   "remimazolam": { label: "Remimazolam criteria", tab: "sedation", selector: "#criteria-remimazolam" },
   "remimazolam-booking": { label: "Remimazolam HC booking note", tab: "sedation", selector: '[aria-controls="remimazolam-hc-booking"]', action: "click", opened: "#remimazolam-hc-booking" },
   "advanced-adenoma": { label: "Choosing Wisely: advanced adenoma", tab: "orientation", section: "Choosing Wisely", selector: '[data-workflow-image="advanced-adenoma-definition.png"]' },

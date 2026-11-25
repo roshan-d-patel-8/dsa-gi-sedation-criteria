@@ -34,6 +34,10 @@ def assert_arrival(page, key, destinations):
     if 'month' in target:
         months = ['January','February','March','April','May','June','July','August','September','October','November','December']
         expect(page.get_by_role('grid', name=f'{months[target["month"]]} 2026', exact=True)).to_be_visible()
+    if key == 'octreotide-injections':
+        expect(arrival).to_contain_text('CAM Oncology order set')
+        expect(arrival).to_contain_text('Pleasanton adult injection clinic requires an appointment for every injection')
+        expect(arrival.get_by_role('link', name='925-847-5050')).to_have_attribute('href', 'tel:+19258475050')
     if target.get('opened'):
         expect(page.locator(target['opened'])).to_be_visible()
     else:
