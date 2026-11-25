@@ -5,6 +5,11 @@ tags:
 
 # Changelog
 
+## 0.55.6 — 2026-11-25
+
+- Add ICU/ER bedside EGD orders and consent to Procedure documentation, and identify the cancellation use of the existing scheduling pool. Link What’s New directly to both.
+- Position Field Guide deep links below the sticky tabs. Verified the heading and both orders at desktop and phone widths, the exact clipboard address, 48 desktop links and 37 distinct phone destinations. The build and unit tests passed with one source-dependent skip.
+
 ## 0.55.5 — 2026-11-25
 
 - Add the MASH referral SmartPhrase and pharmacy destination to Regional Services & Referrals, with a copyable address in Pool Party. Link What’s New directly to both.

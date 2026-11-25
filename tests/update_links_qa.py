@@ -34,6 +34,17 @@ def assert_arrival(page, key, destinations):
     if 'month' in target:
         months = ['January','February','March','April','May','June','July','August','September','October','November','December']
         expect(page.get_by_role('grid', name=f'{months[target["month"]]} 2026', exact=True)).to_be_visible()
+    if key == 'bedside-egd-orders':
+        heading = arrival.get_by_role('heading', name='Bedside EGD in the ICU or ER')
+        assert heading.bounding_box()['y'] >= page.locator('.orientation-tools').evaluate('el => el.getBoundingClientRect().bottom') - 1
+        expect(arrival).to_contain_text('outpatient pre-sedation order set')
+        expect(arrival).to_contain_text('Intraoperative Image Capture')
+        expect(arrival).to_contain_text('No case request is needed for the bedside procedure')
+        expect(arrival).to_contain_text('prefilled EGD consent')
+        expect(arrival).to_contain_text('ask scheduling to cancel the request')
+        expect(arrival.locator('code')).to_have_text('P WCR GI APPT')
+    if key == 'bedside-egd-cancellation':
+        expect(arrival.locator('xpath=ancestor::tr')).to_contain_text('case requests created for consent')
     if key == 'mash-pharmacy-referral':
         expect(arrival.locator('code')).to_have_text(['.gimashclindoc', 'P NCAL PHARMMASLD'])
         expect(arrival).to_contain_text('Elizabeth Truong')

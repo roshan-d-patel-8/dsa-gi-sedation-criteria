@@ -1,5 +1,26 @@
 [
   {
+    "id": "2026-11-25-bedside-egd-orders",
+    "date": "2026-11-25",
+    "title": "Bedside EGD orders and consent in the ICU or ER",
+    "fieldGuideSections": [
+      "Procedures",
+      "Communication"
+    ],
+    "sourceReleases": [
+      "0.55.6"
+    ],
+    "changes": [
+      "Clarified the two routine orders for bedside EGD and how to cancel an inpatient case request created for a prefilled EGD consent."
+    ],
+    "targets": [
+      [
+        "bedside-egd-orders",
+        "bedside-egd-cancellation"
+      ]
+    ]
+  },
+  {
     "id": "2026-11-25-mash-pharmacy-referral",
     "date": "2026-11-25",
     "title": "MASH pharmacotherapy referrals",

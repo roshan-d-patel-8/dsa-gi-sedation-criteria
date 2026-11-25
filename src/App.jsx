@@ -1342,7 +1342,7 @@ const siteGroupDetails = {
 };
 
 const communicationPools = [
-  { pool: "P WCR GI APPT", purpose: "Urgent procedure scheduling requests" },
+  { pool: "P WCR GI APPT", purpose: "Urgent procedure scheduling requests and cancellation of ICU/ER bedside EGD case requests created for consent" },
   { pool: "P WCR GI MA", purpose: "Walnut Creek MA inbox" },
   { pool: "P DRV GI MA", purpose: "Deer Valley MA inbox" },
   { pool: "P WCR GI ADV", purpose: "Walnut Creek GI Advice RN" },
@@ -2101,7 +2101,7 @@ function groupProcedures(container, doc, sectionShort) {
     createProcedureFoldout(doc, {
       code: "DOC",
       title: "Procedure documentation",
-      description: "Assessment, SmartSets, pathology and follow-up",
+      description: "Bedside EGD orders and consent, assessment, SmartSets and pathology",
       className: "procedure-group-documentation",
       nodes: nodes.slice(documentationIndex + 1),
     }),
@@ -3309,6 +3309,12 @@ export default function App() {
         focusTarget.classList.add("section-link-arrival");
         if (!focusTarget.matches("a, button, input, summary, [tabindex]")) focusTarget.tabIndex = -1;
         focusTarget.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
+        // The Field Guide's sticky search and section tabs can cover a deep link.
+        const guideTools = focusTarget.closest(".orientation-page")?.querySelector(".orientation-tools");
+        if (guideTools && focusTarget.closest(".orientation-content")) {
+          const overlap = guideTools.getBoundingClientRect().bottom + 8 - focusTarget.getBoundingClientRect().top;
+          if (overlap > 0) window.scrollBy({ top: -overlap, behavior: "instant" });
+        }
         focusTarget.focus({ preventScroll: true });
         if (destination.action === "click") target.click();
       });

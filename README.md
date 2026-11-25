@@ -11,6 +11,8 @@ A compact, tabbed DSA GI clinical-operations reference. The primary Calendar tab
 
 [Open DSA GI Resources](https://roshan-d-patel-8.github.io/dsa-gi-sedation-criteria/)
 
+On 2026-11-25 Roshan requested the ICU/ER bedside EGD workflow in the Field Guide. Procedures covers routine orders and the prefilled-consent exception. Communication lists the scheduling pool for cancellation. Only workflow text was published.
+
 On 2026-11-25 Roshan requested publication of the MASH pharmacy referral workflow. Field Guide → Referrals lists the SmartPhrase and routing pool, and Communication → Pool Party provides the copyable pool address. The site publishes the workflow text only.
 
 On 2026-11-25 Roshan requested the octreotide scheduling clarification in Field Guide → Orders. The patient calls to schedule after the clinician places the CAM Oncology order. The published number is specific to Pleasanton. [Kaiser Permanente Pleasanton adult injection clinic](https://healthy.kaiserpermanente.org/northern-california/facilities/pleasanton-medical-offices-100340/departments/injection-vaccination-dlp-106524)

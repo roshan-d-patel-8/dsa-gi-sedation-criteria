@@ -1,5 +1,7 @@
 // Stable destination keys are public URLs. Preserve keys when labels/layout change.
 export const updateDestinations = {
+  "bedside-egd-orders": { label: "Procedures: ICU or ER bedside EGD", tab: "orientation", section: "Procedures", selector: "#bedside-egd-orders" },
+  "bedside-egd-cancellation": { label: "Communication: case request cancellation pool", tab: "orientation", section: "Communication", selector: '.pool-copy-button[data-copy-value="P WCR GI APPT"]' },
   "mash-pharmacy-referral": { label: "Referrals: MASH pharmacotherapy", tab: "orientation", section: "Services", selector: "#mash-pharmacy-referral" },
   "mash-pharmacy-pool": { label: "Communication: MASH pharmacy pool", tab: "orientation", section: "Communication", selector: '.pool-copy-button[data-copy-value="P NCAL PHARMMASLD"]' },
   "octreotide-injections": { label: "Orders: octreotide injections", tab: "orientation", section: "Orders", selector: "#octreotide-injections" },
