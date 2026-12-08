@@ -1,5 +1,10 @@
 // Stable destination keys are public URLs. Preserve keys when labels/layout change.
 export const updateDestinations = {
+  "e2k-workflows": { label: "E2K workflows", tab: "e2k", selector: "#e2k-work" },
+  "e2k-training": { label: "E2K training", tab: "e2k", selector: "#e2k-learn" },
+  "e2k-escalations": { label: "E2K escalations", tab: "e2k", selector: "#e2k-help" },
+  "e2k-faq": { label: "E2K FAQ", tab: "e2k", selector: "#e2k-faq" },
+  "e2k-go-live": { label: "December GI go-live", tab: "home", month: 11, selector: '[role="gridcell"][aria-label*="E2K — GI go-live"]' },
   "bedside-egd-orders": { label: "Procedures: ICU or ER bedside EGD", tab: "orientation", section: "Procedures", selector: "#bedside-egd-orders" },
   "bedside-egd-cancellation": { label: "Communication: case request cancellation pool", tab: "orientation", section: "Communication", selector: '.pool-copy-button[data-copy-value="P WCR GI APPT"]' },
   "mash-pharmacy-referral": { label: "Referrals: MASH pharmacotherapy", tab: "orientation", section: "Services", selector: "#mash-pharmacy-referral" },
@@ -39,7 +44,7 @@ export const updateDestinations = {
   "sedation": { label: "Procedure Sedation Criteria", tab: "sedation", selector: "#sedation-panel" },
 };
 
-const tabs = new Set(["home", "sedation", "coverage", "orientation", "dtm"]);
+const tabs = new Set(["home", "sedation", "coverage", "orientation", "dtm", "e2k"]);
 
 export function destinationHref(key) {
   if (!Object.hasOwn(updateDestinations, key)) throw new Error(`Unknown update destination: ${key}`);

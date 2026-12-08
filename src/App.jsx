@@ -13,6 +13,7 @@ import pathWorkflowSource from "./path-workflow.html?raw";
 import changeLogEntries from "../content/practice-updates.json";
 import octoberMeetingNotes from "../content/meeting-notes-2026-10-14.json";
 import { MeetingNotesCard, MeetingNotesDialog } from "./MeetingNotes.jsx";
+import { E2kPage } from "./E2kPage.jsx";
 import { AclsAnnouncement } from "./AclsWorkflow.jsx";
 
 const columnLayout = [
@@ -27,6 +28,7 @@ const tabs = [
   { id: "coverage", index: "02", label: "Podlets" },
   { id: "orientation", index: "03", label: "Field Guide" },
   { id: "dtm", index: "04", label: "Desktop Medicine" },
+  { id: "e2k", index: "05", label: "E2K" },
 ];
 
 const zoomLevels = [90, 100, 110, 125, 140];
@@ -57,6 +59,11 @@ const companionSites = [
   },
 ];
 
+const e2kMilestone = {
+  label: "E2K — GI go-live", date: "2026-12-16", displayDate: "Wed · Dec 16, 2026", tone: "way",
+  href: "?tab=e2k", cta: "Open the E2K guide",
+};
+
 const countdowns = [
   { label: "Aysha Aslam — first day", date: "2026-09-28", displayDate: "Mon · Sep 28, 2026" },
   { label: "Dublin — closure / last booking day", date: "2026-10-02", displayDate: "Fri · Oct 2, 2026", tone: "gold" },
@@ -72,7 +79,7 @@ const countdowns = [
     updateNote: "Deadline updated to October 21.",
   },
   { label: "Pleasanton — Room 2 opens", date: "2026-11-02", displayDate: "Mon · Nov 2, 2026", tone: "gold" },
-  { label: "E2K — GI go-live", date: "2026-12-09", displayDate: "Wed · Dec 9, 2026 · confirmed", tone: "way" },
+  e2kMilestone,
 ];
 
 const calendarArtEvents = [
@@ -915,7 +922,7 @@ function CountdownTiles({ items }) {
   const triggerRef = useRef(null);
   const shortLabels = {
     "2026-09-28": "Aslam", "2026-10-02": "Dublin", "2026-10-21": "Survey",
-    "2026-10-17": "TPIP", "2026-10-19": "PL · Rm 1", "2026-11-02": "PL · Rm 2", "2026-12-09": "E2K",
+    "2026-10-17": "TPIP", "2026-10-19": "PL · Rm 1", "2026-11-02": "PL · Rm 2", [e2kMilestone.date]: "E2K",
   };
   const closeDetails = useCallback(() => {
     setActiveItem(null);
@@ -3352,11 +3359,12 @@ export default function App() {
   };
 
   const selectTab = (tabId) => {
-    if (showChangeLog || destinationKey) {
+    if (showChangeLog || destinationKey || activeTab === "e2k" || tabId === "e2k") {
       const url = new URL(window.location.href);
       url.searchParams.delete("view");
       url.searchParams.delete("section");
-      url.searchParams.delete("tab");
+      if (tabId === "e2k") url.searchParams.set("tab", tabId);
+      else url.searchParams.delete("tab");
       window.history.pushState({}, "", `${url.pathname}${url.search}`);
     }
     setShowChangeLog(false);
@@ -3402,6 +3410,7 @@ export default function App() {
               {activeTab === "coverage" && <CoveragePodlets />}
               {activeTab === "orientation" && <OrientationMaterials initialSection={destination?.section} />}
               {activeTab === "dtm" && <DtmPage />}
+              {activeTab === "e2k" && <E2kPage milestone={e2kMilestone} />}
             </>
           )}
         </div>

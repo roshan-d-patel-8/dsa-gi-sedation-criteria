@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 124" role="img" aria-label="E2K">
+  <defs>
+    <linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="10" y1="62" x2="290" y2="62">
+      <stop stop-color="#E1F6FF"/>
+      <stop offset=".48" stop-color="#89E4FF"/>
+      <stop offset="1" stop-color="#00C8F0"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#ice)">
+    <path d="M10 12H84V34H37V51H78V72H37V90H84V112H10Z"/>
+    <path d="M98 47C98 24 115 11 140 11C165 11 182 23 182 43C182 58 173 67 158 77L139 90H183V112H99V93C99 86 103 80 111 74L143 51C151 45 155 42 155 38C155 33 150 31 140 31C130 31 124 37 124 47Z"/>
+    <path d="M199 12H226V50L255 12H281V18H277V22H280L248 61L279 100H275V104H282V112H254L226 74V112H199Z"/>
+    <path d="M285 12H290V17H285ZM282 19H286V23H282ZM282 97H286V101H282ZM286 105H291V110H286Z"/>
+  </g>
+</svg>

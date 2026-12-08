@@ -1,5 +1,28 @@
 [
   {
+    "id": "2026-12-07-e2k",
+    "date": "2026-12-07",
+    "title": "GI moves to KP Compass on December 16",
+    "sourceReleases": [
+      "0.56.0"
+    ],
+    "changes": [
+      "Find sending, triage and scheduling instructions, role-specific training, answers to common questions and the local support route.",
+      "GI go-live moves to Wednesday, December 16."
+    ],
+    "targets": [
+      [
+        "e2k-workflows",
+        "e2k-training",
+        "e2k-faq",
+        "e2k-escalations"
+      ],
+      [
+        "e2k-go-live"
+      ]
+    ]
+  },
+  {
     "id": "2026-11-25-bedside-egd-orders",
     "date": "2026-11-25",
     "title": "Bedside EGD orders and consent in the ICU or ER",

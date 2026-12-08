@@ -5,6 +5,10 @@ tags:
 
 # Changelog
 
+## 0.56.0 — 2026-12-07
+
+- Add the E2K tab with role-specific workflows, KP training, local escalation contacts and a referral FAQ. Align the GI go-live countdown and calendar with December 16.
+
 ## 0.55.7 — 2026-11-25
 
 - Move the E2K GI go-live from Tuesday, December 8 to Wednesday, December 9, 2026. Update the countdown, its detail dialog, the December calendar marker, and the associated browser checks.
