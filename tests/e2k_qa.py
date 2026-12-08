@@ -1,12 +1,17 @@
-"""Focused browser checks for the E2K guide. Set VISUAL_QA_URL for Pages."""
+"""Exercise native role links, screenshot enlargements and mobile access on the E2K tab."""
 import os
 from pathlib import Path
-
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 from playwright.sync_api import expect, sync_playwright
 
 base = os.environ.get("VISUAL_QA_URL", "http://127.0.0.1:5199")
-output = Path(os.environ.get("VISUAL_QA_OUTPUT", "/private/tmp/e2k-browser-qa"))
-output.mkdir(parents=True, exist_ok=True)
+out = Path(os.environ.get("VISUAL_QA_OUTPUT", "/private/tmp/e2k-role-qa"))
+out.mkdir(parents=True, exist_ok=True)
+roles = {
+    "sending": ("Sending clinician", ["order-search", "choose-pathway", "sender-reply"]),
+    "receiving": ("Receiving clinician", ["take-consult", "triage-actions"]),
+    "scheduling": ("Scheduling staff", ["new-referrals", "optime-reason"]),
+}
 bookmarks = {
     "https://wnht.kp.org/wnht/proj-econsult-KPHC?switcher=overview",
     "https://kp-ncal.bravais.com/document/108390/preview",
@@ -14,45 +19,82 @@ bookmarks = {
     "https://kp-ncal.bravais.com/document/116059/preview?page=Item1",
     "https://kp-ncal.bravais.com/document/115346/preview?page=Item1",
 }
+def section_url(key):
+    parts = urlsplit(base)
+    params = parse_qs(parts.query)
+    params["section"] = key
+    return urlunsplit(parts._replace(query=urlencode(params, doseq=True), fragment=""))
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for width in (1440, 390, 320):
-        page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=width < 500)
+        mobile = width < 500
+        page = browser.new_page(viewport={"width": width, "height": 760}, has_touch=mobile)
         errors = []
-        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base)
-        tab = page.locator("#e2k-tab")
-        if width < 500:
-            tab.tap()
+        if mobile:
+            page.locator("#e2k-tab").tap()
         else:
             page.locator("#dtm-tab").focus()
             page.keyboard.press("ArrowRight")
-        guide = page.get_by_role("tabpanel", name="E2K", exact=False)
-        expect(tab).to_have_attribute("aria-selected", "true")
-        expect(guide.get_by_role("heading", level=1)).to_have_text("From eConsult to KP Compass")
-        page.reload()
+        guide = page.locator("#e2k-panel")
+        expect(guide.get_by_role("heading", name="Choose your role")).to_be_visible()
         expect(guide.locator("time")).to_have_attribute("datetime", "2026-12-16")
-        assert guide.locator("img").evaluate("async el => {await el.decode(); return el.naturalWidth > 0}")
-        assert bookmarks.issubset(set(guide.locator("a").evaluate_all("els=>els.map(e=>e.href)")))
-        expect(guide.locator("#e2k-help a")).to_have_attribute("href", "https://kp.service-now.com/sp")
-        expect(guide.locator("#e2k-help")).to_contain_text("Ahilan Arulanandan")
-        expect(guide.locator("#e2k-help")).to_contain_text("Roshan Patel")
-        page.screenshot(path=output / f"e2k-{width}.png", full_page=True)
-        expect(guide.locator(".e2k-workflow")).to_have_count(3)
-        expect(guide.locator(".e2k-question")).to_have_count(6)
-        for summary in guide.locator("summary").all():
-            if width < 500:
-                summary.tap()
+        expect(guide.locator(".e2k-receiving")).to_be_in_viewport(ratio=.95)
+        for img in guide.locator("img").all():
+            assert img.evaluate("async e => { await e.decode(); return e.naturalWidth > 0 }")
+        page.screenshot(path=out / f"roles-{width}.png")
+        urls = set(guide.locator("a").evaluate_all("els=>els.map(e=>e.href)"))
+        for role, (label, keys) in roles.items():
+            choice = guide.locator(".e2k-" + role)
+            if mobile:
+                choice.tap()
             else:
-                summary.focus()
+                choice.focus()
                 page.keyboard.press("Enter")
-            assert summary.evaluate("el=>el.parentElement.open")
-        for anchor in guide.get_by_role("navigation").get_by_role("link").all():
-            anchor.click()
-            target = guide.locator(anchor.get_attribute("href"))
-            expect(target).to_be_in_viewport()
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            expect(guide.get_by_role("heading", level=1)).to_have_text(label)
+            assert page.url.endswith("section=e2k-" + role)
+            page.reload()
+            expect(guide.get_by_role("heading", level=1)).to_have_text(label)
+            expect(guide.locator("#e2k-role-start p")).to_be_in_viewport()
+            for other, (other_label, _) in roles.items():
+                if other != role:
+                    expect(guide.get_by_role("heading", name=other_label + " training")).to_have_count(0)
+            if role == "receiving":
+                expect(guide.get_by_text("Dr. Manickam’s ordering walkthrough")).to_have_count(0)
+            urls.update(guide.locator("a").evaluate_all("els=>els.map(e=>e.href)"))
+            expect(guide.locator("#e2k-help a")).to_have_attribute("href", "https://kp.service-now.com/sp")
+            page.screenshot(path=out / f"{role}-{width}.png", full_page=True)
+            expect(guide.locator("figure")).to_have_count(len(keys))
+            for key in keys:
+                img = guide.locator(f'figure img[src$="/{key}.png"]')
+                assert img.evaluate("async e=>{await e.decode();return e.naturalWidth >= 400}")
+                trigger = img.locator("..")
+                if mobile: trigger.tap()
+                else: trigger.click()
+                dialog = page.get_by_role("dialog")
+                expect(dialog).to_be_visible()
+                expect(dialog.locator("img")).to_have_attribute("src", img.get_attribute("src"))
+                dialog.get_by_role("button", name="Actual size").click()
+                expect(dialog.get_by_role("button", name="Fit image")).to_have_attribute("aria-pressed", "true")
+                assert dialog.evaluate("el=>el.getBoundingClientRect().right<=innerWidth+1")
+                if mobile: dialog.get_by_role("button", name="Close workflow screenshot").tap()
+                else: page.keyboard.press("Escape")
+                expect(trigger).to_be_focused()
+            faq = guide.locator("#e2k-faq summary").first
+            faq.click()
+            assert faq.evaluate("el=>el.parentElement.open")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            page.go_back()
+            expect(guide.get_by_role("heading", name="Choose your role")).to_be_visible()
+        assert bookmarks.issubset(urls)
+        for legacy, target in (("training","e2k-learn"), ("faq","e2k-faq")):
+            page.goto(section_url("e2k-" + legacy))
+            guide.locator(".e2k-receiving").click()
+            expect(guide.get_by_role("heading", level=1)).to_have_text("Receiving clinician")
+            expect(guide.locator("#" + target)).to_be_in_viewport()
         assert not errors, errors
         page.close()
     browser.close()
-print("E2K tab, direct reload, workflows, FAQ, resources and navigation passed at 1440, 390 and 320 px.")
+print("PASS: one-click role entry, isolated content, seven original image crops, full-size dialogs, focus return, six legacy/specific resource paths, five bookmarks and phone layouts.")

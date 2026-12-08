@@ -1,5 +1,15 @@
 // Stable destination keys are public URLs. Preserve keys when labels/layout change.
+export const e2kRoles = { sending: "Sending clinician", receiving: "Receiving clinician", scheduling: "Scheduling staff" };
+
+const e2kDestinations = {};
+for (const [role, label] of Object.entries(e2kRoles)) {
+  for (const [suffix, section, selector] of [["", "workflow", "#e2k-role-start"], ["-training", "training", "#e2k-learn"], ["-faq", "FAQ", "#e2k-faq"]]) {
+    e2kDestinations[`e2k-${role}${suffix}`] = { label: `${label} ${section}`, tab: "e2k", e2kRole: role, selector };
+  }
+}
+
 export const updateDestinations = {
+  ...e2kDestinations,
   "e2k-workflows": { label: "E2K workflows", tab: "e2k", selector: "#e2k-work" },
   "e2k-training": { label: "E2K training", tab: "e2k", selector: "#e2k-learn" },
   "e2k-escalations": { label: "E2K escalations", tab: "e2k", selector: "#e2k-help" },

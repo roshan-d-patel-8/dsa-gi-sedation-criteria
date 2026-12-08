@@ -5,6 +5,10 @@ tags:
 
 # Changelog
 
+## 0.57.0 — 2026-12-07
+
+- Split E2K into direct-link guides for sending clinicians, receiving clinicians and scheduling staff. Add seven de-identified EMR screenshot crops with a keyboard- and touch-accessible enlargement control.
+
 ## 0.56.0 — 2026-12-07
 
 - Add the E2K tab with role-specific workflows, KP training, local escalation contacts and a referral FAQ. Align the GI go-live countdown and calendar with December 16.
