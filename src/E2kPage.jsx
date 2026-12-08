@@ -27,8 +27,8 @@ const guides = {
     ],
     faq: [
       ["What replaces the PRC search?", "Search in Add Order. The condition panel brings together guidelines, relevant chart information, questions and available order types. ClinConnect carries department information."],
-      ["Can I still ask a gastroenterologist a question?", "Yes. Use Consult the Specialist / Advice when offered. GI can respond with advice, request information, or accept the patient for a visit. Watch your Consult/Advice folder."],
-      ["Where can I check referral status?", "Type Referral in Chart Search and pause. Spotlight can show the triage decision, referral status and appointment date. You can also open the Referrals tab in Review."],
+      ["Can I still ask a referring clinician a question?", "Yes. When another clinician sends a consult to GI, open it in Consult/Advice and choose Send to Ordering Prov to ask your question. When you send a consult to another specialty and they ask you for details, reply with Send to Specialty Pool.", "e2k-referring-clinician"],
+      ["Where can I check referral status?", "In the patient’s chart, type Referral in Chart Search without pressing Enter. Look in Spotlight for the referral status, triage decision and appointment date when available. You can also open the Referrals tab in Review.", "e2k-referral-status", "referral-status"],
       legacyFaq,
     ],
   },
@@ -52,37 +52,29 @@ const guides = {
       legacyFaq,
     ],
   },
-  scheduling: {
-    task: "Book a visit or an OpTime procedure.",
-    start: "For outreach, open the Appointment Request Workqueue. For a patient who calls in, open Appointment Desk → Active Requests.",
-    preview: "new-referrals",
-    steps: [
-      ["Locate the appointment request", "A referral or an accepted consult creates an appointment request. Review the request and the booking instructions before scheduling.", "new-referrals"],
-      ["Clear a booked OpTime request", "Use the usual case creation and booking workflow. After scheduling the procedure in OpTime, select Sched Ext on the appointment request, choose the reason OpTime scheduling and accept.", "optime-reason"],
-    ],
-    reminder: "Continue working outstanding eConsults until the old queue is clear.",
-    resources: [
-      ["Practice booking an appointment request", guidedPractice, "Use the scheduling exercise to find a request and follow it into booking."],
-      ["Open the scheduling job aids", training, "Find the support staff material in the regional training library."],
-    ],
-    faq: [
-      ["Does a request mean the patient has an appointment?", "A request means booking can begin. Check the appointment date or booking status before telling the patient a visit is scheduled."],
-      ["Can every patient self-schedule?", "Booking options depend on the department and order. Follow the options available for that request."],
-      legacyFaq,
-    ],
-  },
+
 };
 
 const screens = {
+  "referral-status": ["Referral status in Spotlight", "The Spotlight result shows the referral status, Triage Decision, and Appointment Dates fields.", "Ordering Clinician Training, slide 15"],
   "order-search": ["Order and SmartSet Search", "A KPC condition search returns a KP Compass order panel.", "Ordering Clinician Training, slide 10"],
   "choose-pathway": ["Referral or specialist advice", "The panel shows separate referral and specialist advice options.", "Receiving Clinician Training, slide 7"],
   "sender-reply": ["Sender’s response toolbar", "Done and Send to Specialty Pool are the sending clinician’s actions.", "Sending Provider one-pager, page 2"],
   "take-consult": ["Consult/Advice and Take", "Consult/Advice is selected in In Basket and the Take button is highlighted.", "Receiving Clinician Training, slide 9"],
   "triage-actions": ["Receiving clinician’s triage toolbar", "The toolbar highlights Triage Accept, Triage Return, Advice Enc and Send to Ordering Prov.", "Receiving Clinician Training, slide 10"],
-  "new-referrals": ["Appointment Request Workqueue", "The new referrals workqueue includes Schedule and Sched Ext on its toolbar.", "Receiving Clinician Training, slide 19"],
-  "optime-reason": ["OpTime scheduling reason", "The Reason field in Scheduled Externally shows OpTime scheduling.", "Receiving Clinician Training, slide 34"],
 };
 const imagePath = key => import.meta.env.BASE_URL + "e2k-screens/" + key + ".png";
+
+function Screenshot({ screen, onOpen }) {
+  const [label, alt, source] = screens[screen];
+  return <figure>
+    <button type="button" aria-label={"Enlarge " + label} aria-haspopup="dialog"
+      onClick={event => onOpen({ src: imagePath(screen), title: label, alt, trigger: event.currentTarget })}>
+      <img src={imagePath(screen)} alt={alt} /><span>Enlarge <b aria-hidden="true">↗</b></span>
+    </button>
+    <figcaption>{source}. {["order-search", "choose-pathway", "referral-status"].includes(screen) && "Rheumatology training example."}</figcaption>
+  </figure>;
+}
 
 function TriageChoices() {
   return <dl className="e2k-decisions">
@@ -115,17 +107,10 @@ export function E2kPage({ milestone, role, destinationKey, navigate }) {
       <div className="e2k-layout">
         <section id="e2k-steps" className="e2k-procedure" aria-label={e2kRoles[role] + " workflow"}>
           {guide.steps.map(([title, text, key], i) => {
-            const [label, alt, source] = screens[key];
             return <section className="e2k-step" key={key}>
               <h2><span>{i + 1}</span>{title}</h2>
               {text ? <p>{text}</p> : <TriageChoices />}
-              <figure>
-                <button type="button" aria-label={"Enlarge " + label} aria-haspopup="dialog"
-                  onClick={event => setImage({ src: imagePath(key), title: label, alt, trigger: event.currentTarget })}>
-                  <img src={imagePath(key)} alt={alt} /><span>Enlarge <b aria-hidden="true">↗</b></span>
-                </button>
-                <figcaption>{source}. {["order-search", "choose-pathway", "new-referrals"].includes(key) && "Rheumatology training example."}</figcaption>
-              </figure>
+              <Screenshot screen={key} onOpen={setImage} />
             </section>;
           })}
           <p className="e2k-reminder"><b>Remember</b> {guide.reminder}</p>
@@ -137,7 +122,10 @@ export function E2kPage({ milestone, role, destinationKey, navigate }) {
             {role === "sending" && <a href={guidedPractice}>Practice an order in the sandbox</a>}
           </section>
           <section id="e2k-faq"><h2>{e2kRoles[role]} FAQ</h2>
-            {guide.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+            {guide.faq.map(([q, a, id, screen]) => <details key={q} id={id}>
+              <summary>{q}</summary><p>{a}</p>
+              {screen && <Screenshot screen={screen} onOpen={setImage} />}
+            </details>)}
             {role === "sending" && <a href="https://sp-cloud.kp.org/sites/eConsultInfosite/SitePages/E2K-FAQ-Order-Panel.aspx">Regional order panel FAQ</a>}
           </section>
           <Escalations />
@@ -154,7 +142,7 @@ export function E2kPage({ milestone, role, destinationKey, navigate }) {
         <div className="e2k-choices">{Object.entries(guides).map(([id, item]) => <a key={id} className={"e2k-choice e2k-" + id}
           {...route("e2k-" + id + (index === "workflows" ? "" : "-" + index))}>
           <div><strong>{e2kRoles[id]}</strong><span>{item.task}</span></div><b aria-hidden="true">→</b>
-          {id !== "scheduling" && <img src={imagePath(item.preview)} alt="" />}
+          <img src={imagePath(item.preview)} alt="" />
         </a>)}</div>
       </section>
       <div className="e2k-context"><section><h2>Why the change?</h2><p>KP Compass brings referral decisions into the patient’s chart. A referral starts scheduling when the condition panel’s criteria are met. A consult goes to the specialty team for a decision. This gives us a foundation for simpler handoffs and more booking options over time.</p>

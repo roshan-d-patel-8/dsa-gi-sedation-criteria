@@ -1,5 +1,5 @@
 // Stable destination keys are public URLs. Preserve keys when labels/layout change.
-export const e2kRoles = { sending: "Sending clinician", receiving: "Receiving clinician", scheduling: "Scheduling staff" };
+export const e2kRoles = { sending: "Sending clinician", receiving: "Receiving clinician" };
 
 const e2kDestinations = {};
 for (const [role, label] of Object.entries(e2kRoles)) {
@@ -10,6 +10,12 @@ for (const [role, label] of Object.entries(e2kRoles)) {
 
 export const updateDestinations = {
   ...e2kDestinations,
+  // Previously shared scheduling links now land on the clinician role chooser.
+  "e2k-scheduling": { label: "E2K clinician guides", tab: "e2k", selector: "#e2k-work" },
+  "e2k-scheduling-training": { label: "E2K clinician guides", tab: "e2k", selector: "#e2k-work" },
+  "e2k-scheduling-faq": { label: "E2K clinician guides", tab: "e2k", selector: "#e2k-work" },
+  "e2k-referring-clinician": { label: "Ask a referring clinician", tab: "e2k", e2kRole: "sending", selector: "#e2k-referring-clinician" },
+  "e2k-referral-status": { label: "Check referral status", tab: "e2k", e2kRole: "sending", selector: "#e2k-referral-status" },
   "e2k-workflows": { label: "E2K workflows", tab: "e2k", selector: "#e2k-work" },
   "e2k-training": { label: "E2K training", tab: "e2k", selector: "#e2k-learn" },
   "e2k-escalations": { label: "E2K escalations", tab: "e2k", selector: "#e2k-help" },

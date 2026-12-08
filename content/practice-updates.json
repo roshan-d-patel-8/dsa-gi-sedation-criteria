@@ -1,5 +1,22 @@
 [
   {
+    "id": "2026-12-07-e2k-sending-faq",
+    "date": "2026-12-07",
+    "title": "E2K sending clinician FAQ",
+    "sourceReleases": [
+      "0.57.1"
+    ],
+    "changes": [
+      "Clarified how GI asks a referring clinician for information and added a Chart Search screenshot showing referral status in Spotlight."
+    ],
+    "targets": [
+      [
+        "e2k-referring-clinician",
+        "e2k-referral-status"
+      ]
+    ]
+  },
+  {
     "id": "2026-12-07-e2k",
     "date": "2026-12-07",
     "title": "GI moves to KP Compass on December 16",

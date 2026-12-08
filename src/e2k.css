@@ -20,9 +20,6 @@
 .e2k-choice > b { font-size: 24px; }
 .e2k-choice img { grid-column: 1/-1; width: 100%; height: 88px; object-fit: cover; object-position: left 35%; background: white; border: 1px solid #d4e0e7; border-radius: 4px; }
 .e2k-page .e2k-receiving { border-color: #a5c9c8; border-top-color: #177579; background: #f2f9f9; color: #125558; }
-.e2k-page .e2k-scheduling { grid-column: 1/-1; background: white; border: 1px solid var(--line); padding: 12px 20px; }
-.e2k-scheduling strong,.e2k-scheduling div span { display: inline; }
-.e2k-scheduling strong { margin-right: 12px; font-size: 1.1rem; }
 .e2k-choice:hover { box-shadow: 0 4px 16px #17405c24; }
 .e2k-context > section,.e2k-reference > section,.e2k-procedure { background: white; border: 1px solid var(--line); border-radius: 13px; padding: clamp(16px,2.2vw,26px); }
 .e2k-context p,.e2k-reference p,.e2k-step p { margin: 8px 0 12px; }
@@ -37,10 +34,10 @@
 .e2k-step + .e2k-step { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; }
 .e2k-step h2 { display: flex; align-items: baseline; gap: 9px; }
 .e2k-step h2 span { color: #246e91; font-size: .8em; }
-.e2k-step figure button { display: block; width: 100%; text-align: left; padding: 8px; border: 1px solid #a4bccb; background: #f7fafb; border-radius: 7px; cursor: zoom-in; }
-.e2k-step figure img { display: block; max-width: 100%; max-height: 210px; width: auto; height: auto; }
-.e2k-step figure button > span { display: block; margin-top: 5px; font-size: .8rem; font-weight: 700; color: #18557b; text-align: right; }
-.e2k-step figcaption { margin-top: 4px; font-size: .8rem; color: #4b6272; }
+.e2k-page figure button { display: block; width: 100%; text-align: left; padding: 8px; border: 1px solid #a4bccb; background: #f7fafb; border-radius: 7px; cursor: zoom-in; }
+.e2k-page figure img { display: block; max-width: 100%; max-height: 210px; width: auto; height: auto; }
+.e2k-page figure button > span { display: block; margin-top: 5px; font-size: .8rem; font-weight: 700; color: #18557b; text-align: right; }
+.e2k-page figcaption { margin-top: 4px; font-size: .8rem; color: #4b6272; }
 .e2k-decisions { margin: 12px 0; }
 .e2k-decisions dt { font-weight: 750; color: #155777; }
 .e2k-decisions dd { margin: 2px 0 10px; }
@@ -65,6 +62,5 @@
   .e2k-choices { gap: 9px; }
   .e2k-page .e2k-choice { gap: 5px 10px; padding: 10px 14px; }
   .e2k-choice img { height: 42px; }
-  .e2k-scheduling div span { display: block; }
   .e2k-reference { margin-top: 0; }
 }

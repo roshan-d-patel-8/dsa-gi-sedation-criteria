@@ -5,6 +5,10 @@ tags:
 
 # Changelog
 
+## 0.57.1 — 2026-12-07
+
+- Correct the sending FAQ for the GI audience and show a de-identified Spotlight example. Move scheduling staff material to a separate internal PDF and retain the two clinician roles on the public site.
+
 ## 0.57.0 — 2026-12-07
 
 - Split E2K into direct-link guides for sending clinicians, receiving clinicians and scheduling staff. Add seven de-identified EMR screenshot crops with a keyboard- and touch-accessible enlargement control.

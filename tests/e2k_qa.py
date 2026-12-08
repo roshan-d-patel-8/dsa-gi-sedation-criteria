@@ -8,9 +8,8 @@ base = os.environ.get("VISUAL_QA_URL", "http://127.0.0.1:5199")
 out = Path(os.environ.get("VISUAL_QA_OUTPUT", "/private/tmp/e2k-role-qa"))
 out.mkdir(parents=True, exist_ok=True)
 roles = {
-    "sending": ("Sending clinician", ["order-search", "choose-pathway", "sender-reply"]),
+    "sending": ("Sending clinician", ["order-search", "choose-pathway", "sender-reply", "referral-status"]),
     "receiving": ("Receiving clinician", ["take-consult", "triage-actions"]),
-    "scheduling": ("Scheduling staff", ["new-referrals", "optime-reason"]),
 }
 bookmarks = {
     "https://wnht.kp.org/wnht/proj-econsult-KPHC?switcher=overview",
@@ -46,6 +45,7 @@ with sync_playwright() as p:
             assert img.evaluate("async e => { await e.decode(); return e.naturalWidth > 0 }")
         page.screenshot(path=out / f"roles-{width}.png")
         urls = set(guide.locator("a").evaluate_all("els=>els.map(e=>e.href)"))
+        expect(guide.locator(".e2k-choice")).to_have_count(2)
         for role, (label, keys) in roles.items():
             choice = guide.locator(".e2k-" + role)
             if mobile:
@@ -67,6 +67,15 @@ with sync_playwright() as p:
             expect(guide.locator("#e2k-help a")).to_have_attribute("href", "https://kp.service-now.com/sp")
             page.screenshot(path=out / f"{role}-{width}.png", full_page=True)
             expect(guide.locator("figure")).to_have_count(len(keys))
+            if role == "sending":
+                question = guide.locator("#e2k-referring-clinician")
+                expect(question.locator("summary")).to_have_text("Can I still ask a referring clinician a question?")
+                question.locator("summary").click()
+                expect(question.locator("p")).to_contain_text("Send to Ordering Prov")
+                expect(question.locator("p")).to_contain_text("Send to Specialty Pool")
+                status = guide.locator("#e2k-referral-status")
+                status.locator("summary").click()
+                expect(status.locator("img")).to_be_visible()
             for key in keys:
                 img = guide.locator(f'figure img[src$="/{key}.png"]')
                 assert img.evaluate("async e=>{await e.decode();return e.naturalWidth >= 400}")
@@ -94,7 +103,11 @@ with sync_playwright() as p:
             guide.locator(".e2k-receiving").click()
             expect(guide.get_by_role("heading", level=1)).to_have_text("Receiving clinician")
             expect(guide.locator("#" + target)).to_be_in_viewport()
+        for old in ("e2k-scheduling", "e2k-scheduling-faq", "e2k-scheduling-training"):
+            page.goto(section_url(old))
+            expect(guide.locator(".e2k-choice")).to_have_count(2)
+            expect(guide.get_by_text("Scheduling staff", exact=True)).to_have_count(0)
         assert not errors, errors
         page.close()
     browser.close()
-print("PASS: one-click role entry, isolated content, seven original image crops, full-size dialogs, focus return, six legacy/specific resource paths, five bookmarks and phone layouts.")
+print("PASS: one-click role entry, isolated content, six de-identified image crops, full-size dialogs, focus return, six legacy/specific resource paths, five bookmarks and phone layouts.")
