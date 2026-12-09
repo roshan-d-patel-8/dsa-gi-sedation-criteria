@@ -11,6 +11,8 @@ A compact, tabbed DSA GI clinical-operations reference. The primary Calendar tab
 
 [Open DSA GI Resources](https://roshan-d-patel-8.github.io/dsa-gi-sedation-criteria/)
 
+The [GI Holiday Party](https://roshan-d-patel-8.github.io/dsa-gi-sedation-criteria/?section=gi-holiday-party) appears on December 19, 2026 at 6 p.m. Pacific at The Greenery in Walnut Creek. The calendar displays the flyer supplied by Roshan and its event details.
+
 On 2026-12-09 Roshan confirmed public clearance for the complete *Caring Moments* holiday recognition presentation, including the displayed patient comments and clinician portraits. Open the [December 2026 department meeting resource](https://roshan-d-patel-8.github.io/dsa-gi-sedation-criteria/?section=december-caring-moments) to view all 16 slides. The browser viewer displays static WebP frames with slide 1 as the cover. The source PowerPoint, speaker notes, and intermediate PDF are excluded from publication.
 
 On 2026-11-25 Roshan requested the ICU/ER bedside EGD workflow in the Field Guide. Procedures covers routine orders and the prefilled-consent exception. Communication lists the scheduling pool for cancellation. Only workflow text was published.

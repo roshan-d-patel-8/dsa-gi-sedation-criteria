@@ -5,6 +5,11 @@ tags:
 
 # Changelog
 
+## 0.60.0 — 2026-12-09
+
+- Add the GI Holiday Party on December 19 at 6 p.m. to the December calendar. The tree marker opens the original portrait flyer with selectable event details. Add a direct event link.
+- Verified desktop hover and phone taps, complete portrait and address, December placement, dialog dismissal, and focus return at 1440, 390, and 320 pixels. The Thanksgiving event regression also passed.
+
 ## 0.59.0 — 2026-12-09
 
 - Move DSA GI E2K go-live to January 13, 2027. Show the same Pacific-time countdown on the E2K landing page and add the update at the top of December’s announcements.

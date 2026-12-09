@@ -21,6 +21,7 @@ export const updateDestinations = {
   "e2k-escalations": { label: "E2K escalations", tab: "e2k", selector: "#e2k-help" },
   "e2k-faq": { label: "E2K FAQ", tab: "e2k", selector: "#e2k-faq" },
   "e2k-launch-countdown": { label: "E2K launch site and countdown", tab: "e2k", selector: "#e2k-launch-countdown" },
+  "gi-holiday-party": { label: "GI Holiday Party", tab: "home", month: "2026-12", selector: '[data-calendar-art-event="gi-holiday-party"]', action: "click", opened: "#social-event-dialog" },
   "december-meeting-announcements": { label: "December department meeting announcements", tab: "home", month: "2026-12", selector: "#department-meeting-announcements" },
   "e2k-go-live": { label: "January 13 GI go-live", tab: "home", month: "2027-01", selector: '[role="gridcell"][aria-label*="E2K — GI go-live"]' },
   "bedside-egd-orders": { label: "Procedures: ICU or ER bedside EGD", tab: "orientation", section: "Procedures", selector: "#bedside-egd-orders" },

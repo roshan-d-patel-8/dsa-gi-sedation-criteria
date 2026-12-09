@@ -250,6 +250,7 @@ body.birthday-dialog-open, body.social-event-dialog-open { overflow: hidden; }
 .calendar-art-marker:focus-visible { outline: 3px solid rgba(219, 142, 36, .34); outline-offset: 2px; }
 .clinical-day-star-icon { width: 31px; height: 31px; fill: #f3b847; stroke: #174f7d; stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 2px 1px rgba(109, 62, 15, .15)); }
 .cocktail-icon { width: 31px; height: 31px; overflow: visible; }
+.holiday-tree-icon { width: 76%; height: 76%; }
 .cocktail-glass { fill: #fff9ed; stroke: #174f7d; stroke-width: 1.4; stroke-linejoin: round; }
 .cocktail-drink { fill: #e89d25; }
 .cocktail-straw { fill: none; stroke: #c84f36; stroke-width: 2.1; stroke-linecap: round; }
@@ -257,6 +258,7 @@ body.birthday-dialog-open, body.social-event-dialog-open { overflow: hidden; }
 .calendar-social-tooltip { position: absolute; z-index: 45; width: min(370px, calc(100vw - 48px)); right: -3px; bottom: calc(100% + 10px); display: grid; visibility: hidden; overflow: hidden; border: 1px solid rgba(255, 188, 73, .35); border-radius: 14px; background: #0c2946; color: white; box-shadow: 0 18px 40px rgba(7, 28, 49, .34); opacity: 0; pointer-events: none; transform: translateY(6px) scale(.985); transform-origin: bottom right; transition: opacity .16s ease, transform .16s ease, visibility .16s; }
 .calendar-social-tooltip::after { position: absolute; width: 12px; height: 12px; right: 15px; bottom: -6px; background: #0c2946; content: ""; transform: rotate(45deg); }
 .calendar-social-tooltip > img { width: 100%; display: block; aspect-ratio: 1672 / 941; object-fit: cover; }
+.calendar-social-tooltip > .calendar-portrait-poster { width: auto; height: min(34vh, 320px); max-width: 100%; justify-self: center; object-fit: contain; }
 .calendar-social-tooltip > span { padding: 13px 15px 15px; display: grid; gap: 4px; text-align: left; }
 .calendar-social-tooltip small { color: #f3b847; font-size: 8px; font-weight: 950; letter-spacing: .11em; text-transform: uppercase; }
 .calendar-social-tooltip strong { color: white; font-size: 17px; line-height: 1.2; }
@@ -269,12 +271,15 @@ body.birthday-dialog-open, body.social-event-dialog-open { overflow: hidden; }
 .social-event-dialog-close:hover { background: rgba(27, 117, 187, .9); }
 .social-event-dialog-close:focus-visible { outline: 3px solid rgba(255, 224, 161, .82); outline-offset: 2px; }
 .social-event-dialog-art { width: 100%; display: block; aspect-ratio: 1672 / 941; object-fit: cover; background: #f7ead2; }
+.social-event-dialog.has-portrait-poster { width: min(420px, calc(100vw - 24px)); }
+.has-portrait-poster .social-event-dialog-art { width: auto; height: min(56dvh, 520px); max-width: 100%; margin-inline: auto; object-fit: contain; background: transparent; }
 .social-event-dialog-art.clinical-day-art, .calendar-social-tooltip > img.clinical-day-art { aspect-ratio: 2752 / 1536; object-fit: contain; }
 .social-event-dialog-copy { padding: 20px 24px 24px; display: grid; gap: 6px; text-align: left; }
 .social-event-dialog-copy small { color: #f3b847; font-size: 10px; font-weight: 950; letter-spacing: .12em; text-transform: uppercase; }
 .social-event-dialog-copy strong { color: var(--white); font-size: clamp(24px, 4vw, 34px); line-height: 1.08; letter-spacing: -.025em; }
 .social-event-dialog-copy time { color: #ffe0a1; font-size: 15px; font-weight: 850; }
 .social-event-dialog-copy em { color: rgba(255, 255, 255, .76); font-size: 13px; font-style: normal; font-weight: 700; line-height: 1.4; }
+.social-event-dialog-copy address { color: #e0e9f1; font-size: 13px; font-style: normal; line-height: 1.4; }
 .calendar-event-marker { --event-accent: var(--way); position: relative; margin-top: 9px; padding-left: 13px; display: block; color: var(--navy); font-size: 12px; font-weight: 850; line-height: 1.28; cursor: help; }
 .calendar-event-marker::before { position: absolute; width: 7px; height: 7px; top: .35em; left: 0; border-radius: 50%; background: var(--event-accent); content: ""; }
 .calendar-event-marker.tone-gold { --event-accent: var(--gold); }

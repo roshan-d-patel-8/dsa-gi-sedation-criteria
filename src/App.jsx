@@ -85,6 +85,19 @@ const countdowns = [
 
 const calendarArtEvents = [
   {
+    id: "gi-holiday-party",
+    label: "GI Holiday Party",
+    date: "2026-12-19",
+    startDateTime: "2026-12-19T18:00:00-08:00",
+    displayDate: "Sat · Dec 19, 2026 · 6 PM",
+    venue: "The Greenery",
+    address: "1551 Marchbanks Dr, Walnut Creek, CA 94598",
+    image: "gi-holiday-party-2026-12-19.jpg",
+    imageAspectRatio: "3 / 4",
+    poster: true,
+    marker: "tree",
+  },
+  {
     label: "Thanksgiving Networking Lunch",
     date: "2026-11-02",
     startDateTime: "2026-11-02T12:30:00-08:00",
@@ -387,6 +400,18 @@ function MealIcon() {
     <circle cx="23" cy="22" r="10" /><circle cx="23" cy="22" r="6" />
     <path d="M6 7v11c0 4 6 4 6 0V7M9 7v30M39 7c-5 6-5 12 0 14v16M39 7v14" />
   </svg>;
+}
+
+function HolidayTreeIcon() {
+  return (
+    <svg className="holiday-tree-icon" viewBox="0 0 44 44" aria-hidden="true">
+      <path d="M22 4.5 12 17h5l-8 9h6l-8 8h30l-8-8h6l-8-9h5Z" fill="#147879" stroke="#0c4d51" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M20 35h4v5h-4z" fill="#81502d" />
+      <circle cx="22" cy="17" r="2.2" fill="#ffe0a1" />
+      <circle cx="16" cy="28" r="2.3" fill="#bb3036" />
+      <circle cx="28" cy="29" r="2.3" fill="#ffe0a1" />
+    </svg>
+  );
 }
 
 function CocktailIcon() {
@@ -827,7 +852,7 @@ function SocialEventDialog({ event, onClose }) {
     >
       <section
         id="social-event-dialog"
-        className="social-event-dialog"
+        className={event.poster ? "social-event-dialog has-portrait-poster" : "social-event-dialog"}
         role="dialog"
         aria-modal="true"
         aria-label={`${event.label} details`}
@@ -865,10 +890,11 @@ function SocialEventDialog({ event, onClose }) {
           </a>}
         </div>
         <div className="social-event-dialog-copy">
-          <small>{event.eyebrow}</small>
+          {event.eyebrow && <small>{event.eyebrow}</small>}
           <strong>{event.label}</strong>
           <time dateTime={event.startDateTime || event.date}>{event.displayDate}</time>
           {event.venue && <em>{event.venue}</em>}
+          {event.address && <address>{event.address}</address>}
           {event.description?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {event.nominationUrl && <a className="social-event-cta" href={event.nominationUrl} target="_blank" rel="noreferrer">
             Open Walnut Awards nomination form <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
@@ -1142,6 +1168,7 @@ function DepartmentCalendar({ upcomingCountdowns, today, initialMonth }) {
                       <button
                         className={`calendar-art-marker ${event.marker === "star" ? "calendar-clinical-marker" : "calendar-social-marker"}`}
                         type="button"
+                        data-calendar-art-event={event.id}
                         aria-label={[event.label, event.displayDate, event.venue].filter(Boolean).join(", ")}
                         aria-describedby={tooltipId}
                         aria-haspopup="dialog"
@@ -1150,13 +1177,13 @@ function DepartmentCalendar({ upcomingCountdowns, today, initialMonth }) {
                         onClick={(clickEvent) => openSocialEvent(event, clickEvent.currentTarget)}
                         key={event.label}
                       >
-                        {event.marker === "star" ? <ClinicalDayStarIcon /> : event.marker === "meal" ? <MealIcon /> : <CocktailIcon />}
+                        {event.marker === "star" ? <ClinicalDayStarIcon /> : event.marker === "meal" ? <MealIcon /> : event.marker === "tree" ? <HolidayTreeIcon /> : <CocktailIcon />}
                         <CalendarPreview className="calendar-social-tooltip" id={tooltipId} placement="above">
-                          <img className={event.marker === "star" ? "clinical-day-art" : undefined} src={`${import.meta.env.BASE_URL}${event.image}`} alt="" loading="lazy" style={event.imageAspectRatio ? { aspectRatio: event.imageAspectRatio } : undefined} />
+                          <img className={event.marker === "star" ? "clinical-day-art" : event.poster ? "calendar-portrait-poster" : undefined} src={`${import.meta.env.BASE_URL}${event.image}`} alt="" loading="lazy" style={event.imageAspectRatio ? { aspectRatio: event.imageAspectRatio } : undefined} />
                           <span>
-                            <small>{event.eyebrow}</small>
+                            {event.eyebrow && <small>{event.eyebrow}</small>}
                             <strong>{event.label}</strong>
-                            <time dateTime={event.date}>{event.displayDate}</time>
+                            <time dateTime={event.startDateTime || event.date}>{event.displayDate}</time>
                             {event.venue && <em>{event.venue}</em>}
                           </span>
                         </CalendarPreview>
