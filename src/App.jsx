@@ -188,7 +188,7 @@ const monthlyMeetingAnnouncements = {
     {
       title: "Christmas party",
       presenter: "Roshan",
-      details: <p>“Drumroll, please! Christmas. Dress your festive best.”</p>,
+      details: <p>“Christmas. Dress your festive best.”</p>,
     },
     { title: "Christmas gifts to staff", presenter: "Courtney" },
     { title: "Needs Plan List", presenter: "Kirsten" },

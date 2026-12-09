@@ -5,6 +5,10 @@ tags:
 
 # Changelog
 
+## 0.61.1 — 2026-12-09
+
+- Shorten the December Christmas party announcement to “Christmas. Dress your festive best.”
+
 ## 0.61.0 — 2026-12-09
 
 - Add eight bulleted December department meeting announcements with presenter assignments. The B/C call reminder links the existing DSA GI MDs listserv, and the Pleasanton triage instructions link the site’s existing eligibility reference.
