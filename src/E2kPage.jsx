@@ -86,7 +86,7 @@ function TriageChoices() {
 
 function Escalations() {
   return <section className="e2k-support" id="e2k-help">
-    <h2>Escalations</h2><p>If a workflow is blocked, submit your role, the panel or queue, and what you expected and observed. Share the ticket number with <strong>Ahilan Arulanandan</strong> or <strong>Roshan Patel</strong> through your usual internal channel for follow-up.</p>
+    <h2>Escalations</h2><p>Is E2K feeling like Y2K? Please Teams Ahilan and Roshan and we will take it up the chain!</p>
     <a href="https://kp.service-now.com/sp">Open ServiceNow@KP ↗</a>
   </section>;
 }

@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-09-e2k-teams-escalation",
+    "date": "2026-12-09",
+    "title": "E2K escalation contact",
+    "sourceReleases": ["0.62.0"],
+    "changes": ["For E2K issues, message Ahilan and Roshan in Microsoft Teams for follow-up."],
+    "targets": [["e2k-escalations"]]
+  },
+  {
     "id": "2026-12-09-e2k-january-launch",
     "date": "2026-12-09",
     "title": "DSA GI moves to KP Compass on January 13",

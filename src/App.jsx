@@ -3256,10 +3256,6 @@ function DtmPage() {
 }
 
 function FolderTabs({ activeTab, onChange }) {
-  useEffect(() => {
-    document.getElementById(`${activeTab}-tab`)?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-  }, [activeTab]);
-
   function handleKeyDown(event, currentIndex) {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
@@ -3287,7 +3283,7 @@ function FolderTabs({ activeTab, onChange }) {
           onKeyDown={(event) => handleKeyDown(event, index)}
           key={tab.id}
         >
-          {tab.icon ? <CalendarIcon /> : <span>{tab.index}</span>}
+          {tab.icon ? <CalendarIcon /> : <span aria-hidden="true">{tab.index}</span>}
           <strong className={tab.icon ? "sr-only" : undefined}>{tab.label}</strong>
         </button>
       ))}
@@ -3347,6 +3343,7 @@ function ZoomControl({ zoom, onZoomChange }) {
 }
 
 export default function App() {
+  const siteHeaderRef = useRef(null);
   const initialLocation = useMemo(() => readSiteLocation(window.location.search), []);
   const today = usePacificToday();
   const [activeTab, setActiveTab] = useState(initialLocation.tab);
@@ -3360,6 +3357,15 @@ export default function App() {
   });
   const isSedation = activeTab === "sedation";
   const activeTabLabel = tabs.find((tab) => tab.id === activeTab)?.label;
+
+  useLayoutEffect(() => {
+    const header = siteHeaderRef.current;
+    const updateHeaderHeight = () => header.parentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
+    updateHeaderHeight();
+    const observer = new ResizeObserver(updateHeaderHeight);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem(zoomStorageKey, String(zoom));
@@ -3453,7 +3459,7 @@ export default function App() {
 
   return (
     <div className={`app-shell active-${activeTab}`}>
-      <header className="site-header">
+      <header className="site-header" ref={siteHeaderRef}>
         <div className="brand" aria-label="DSA GI Resources">
           <img className="brand-mark" src={`${import.meta.env.BASE_URL}dsa-gi-logo.png`} alt="DSA GI logo" />
           <span><strong>DSA GI</strong><small>Resources</small></span>

@@ -4,7 +4,7 @@
 .e2k-page h2 { line-height: 1.2; font-size: clamp(20px, 2vw, 26px); letter-spacing: -.035em; color: var(--navy); }
 .e2k-page a { color: #125784; font-weight: 700; text-underline-offset: .2em; }
 .e2k-page :is(a,button,summary):focus-visible { outline: 3px solid #a46100; outline-offset: 3px; }
-.e2k-page [id] { scroll-margin-top: 115px; }
+.e2k-page [id] { scroll-margin-top: calc(var(--site-header-height, 82px) / var(--page-zoom, 1) + 10px); }
 .e2k-mast,.e2k-role-header { border-radius: 16px; color: white; background: linear-gradient(115deg,#102d4b,#194b70); padding: clamp(20px,3vw,34px); }
 .e2k-mast { display: flex; align-items: center; gap: 22px; }
 .e2k-mast img { width: 88px; height: auto; }
@@ -52,7 +52,6 @@
 .e2k-reference details:first-of-type { margin-top: 12px; }
 .e2k-reference summary { cursor: pointer; padding: 12px 0; min-height: 44px; color: var(--navy); font-weight: 700; }
 @media (max-width:760px) {
-  .e2k-page [id] { scroll-margin-top: 150px; }
   .e2k-mast { flex-wrap: wrap; gap: 8px 12px; }
   .e2k-mast img { width: 57px; }
   .e2k-mast > div:first-of-type { flex: 1 0 65%; }

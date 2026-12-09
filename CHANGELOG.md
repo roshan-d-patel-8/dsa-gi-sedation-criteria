@@ -5,6 +5,12 @@ tags:
 
 # Changelog
 
+## 0.62.0 — 2026-12-09
+
+- Update the E2K landing page and clinician guides to direct escalation issues to Ahilan and Roshan in Teams.
+- Fit all six main tabs into two rows on phones and a single row on wider screens. Keep section links and Field Guide controls clear of the sticky header.
+- Verified navigation, keyboard focus, the E2K copy, and sticky section links from 320 to 1440 pixels. The full visual suite stopped at the existing E2K change-log assertion.
+
 ## 0.61.1 — 2026-12-09
 
 - Shorten the December Christmas party announcement to “Christmas. Dress your festive best.”
