@@ -5,6 +5,10 @@ tags:
 
 # Changelog
 
+## 0.62.2 — 2026-12-09
+
+- Correct the December Pleasanton triage announcement. Start the booking comment with PLS so schedulers can filter by the first word.
+
 ## 0.62.1 — 2026-12-09
 
 - Move December’s Caring Moments presentation above the announcements in the calendar sidebar.

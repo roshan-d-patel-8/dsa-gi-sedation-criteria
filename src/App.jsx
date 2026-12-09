@@ -199,12 +199,13 @@ const monthlyMeetingAnnouncements = {
       details: <p>B/C call provides backup for weekday overnight call and appears in Lightning Bolt. If you need to make plans on an evening when you’re assigned B or C call, arrange a swap and notify the DSA GI MDs listserv at <a href="mailto:dsagimds@kp.org">dsagimds@kp.org</a>.</p>,
     },
     {
+      id: "pleasanton-booking-comment",
       title: "Pleasanton triaging",
       presenter: "Ahilan",
       details: (
         <>
           <p>One Walnut Creek room has been closing intermittently. Staff from Antioch and Walnut Creek are helping Pleasanton open a third room to keep the backlog from growing. Please identify more cases that can go to Pleasanton.</p>
-          <p>When triaging, enter <strong>“Okay for Pleasanton”</strong> in the booking notes. In clinic, if a patient lives near Pleasanton and meets the <a href={destinationHref("pleasanton-criteria")}>Pleasanton criteria</a>, you can place a case request using Ahilan’s as a template.</p>
+          <p>When triaging, start the booking comment with <strong>PLS</strong> so schedulers can filter by the first word. In clinic, if a patient lives near Pleasanton and meets the <a href={destinationHref("pleasanton-criteria")}>Pleasanton criteria</a>, you can place a case request using Ahilan’s as a template.</p>
         </>
       ),
     },
@@ -1293,8 +1294,8 @@ function DepartmentCalendar({ upcomingCountdowns, today, initialMonth }) {
           </header>
           {meetingAnnouncements.length > 0 && (
             <ul id="department-meeting-announcements" className="meeting-announcements" aria-label="Department meeting announcements">
-              {meetingAnnouncements.map(({ title, presenter, details }) => (
-                <li key={title}>
+              {meetingAnnouncements.map(({ id, title, presenter, details }) => (
+                <li id={id} key={id || title}>
                   <strong>{title}</strong> ({presenter})
                   {details}
                 </li>

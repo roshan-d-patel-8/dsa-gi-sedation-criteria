@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-09-pleasanton-booking-comment",
+    "date": "2026-12-09",
+    "title": "Use PLS for Pleasanton booking comments",
+    "sourceReleases": ["0.62.2"],
+    "changes": ["Start the booking comment with PLS so schedulers can filter by the first word."],
+    "targets": [["pleasanton-booking-comment"]]
+  },
+  {
     "id": "2026-12-09-e2k-teams-escalation",
     "date": "2026-12-09",
     "title": "E2K escalation contact",
