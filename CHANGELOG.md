@@ -5,6 +5,10 @@ tags:
 
 # Changelog
 
+## 0.62.1 — 2026-12-09
+
+- Move December’s Caring Moments presentation above the announcements in the calendar sidebar.
+
 ## 0.62.0 — 2026-12-09
 
 - Update the E2K landing page and clinician guides to direct escalation issues to Ahilan and Roshan in Teams.

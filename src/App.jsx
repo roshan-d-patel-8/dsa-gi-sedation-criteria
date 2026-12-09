@@ -1124,6 +1124,47 @@ function DepartmentCalendar({ upcomingCountdowns, today, initialMonth }) {
     if (event.key === "End") setMonthPosition(calendarMonths.length - 1);
   }
 
+  const resourcesFirst = monthKey === "2026-12";
+  const resources = (
+    <section className="department-resources" aria-labelledby={`department-resources-${monthKey}`}>
+      <header className="department-resources-header">
+        <span>Reference library</span>
+        <h3 id={`department-resources-${monthKey}`}>Department meeting resources</h3>
+        <small>{monthLabel}</small>
+      </header>
+      {meetingNotes.map((notes) => <MeetingNotesCard notes={notes} onOpen={() => setActiveMeetingNotes(notes)} key={notes.id} />)}
+      {departmentResources.length > 0 ? (
+        <div className="department-resource-list">
+          {departmentResources.map((resource) => (
+            <article className="department-resource-entry" key={resource.id}>
+              <button
+                className="department-resource-card"
+                data-calendar-resource={resource.id}
+                type="button"
+                onClick={() => setActiveResource(resource)}
+                aria-label={`Open ${resource.title} presentation, ${resource.slideTitles.length} slides`}
+              >
+                <span className="department-resource-cover">
+                  <img src={`${import.meta.env.BASE_URL}${resource.assetPath}/slide-01.webp`} alt="" />
+                  <i aria-hidden="true">View deck</i>
+                </span>
+                <span className="department-resource-copy">
+                  <small>Presentation · {resource.slideTitles.length} slides</small>
+                  <strong>{resource.title}</strong>
+                  <span>{resource.description}</span>
+                </span>
+                <b aria-hidden="true">Open →</b>
+              </button>
+              {resource.companionVideo && <div dangerouslySetInnerHTML={{ __html: fourHabitsVideoMarkup(resource.companionVideo) }} />}
+            </article>
+          ))}
+        </div>
+      ) : meetingNotes.length ? null : (
+        <p className="department-resources-empty">No department meeting resources for this month.</p>
+      )}
+    </section>
+  );
+
   return (
     <section className="year-calendar" aria-labelledby="calendar-title" tabIndex="0" onKeyDown={handleCalendarKeyDown}>
       <h2 id="calendar-title" className="sr-only">Calendar with monthly announcements and department meeting resources</h2>
@@ -1244,6 +1285,7 @@ function DepartmentCalendar({ upcomingCountdowns, today, initialMonth }) {
 
       <div className="calendar-sidebar">
         <aside className="calendar-announcements" aria-label={`Announcements and department meeting resources for ${monthLabel}`}>
+          {resourcesFirst && resources}
           <header className="calendar-announcements-header">
             <span>Bulletin</span>
             <h2>Announcements</h2>
@@ -1280,43 +1322,7 @@ function DepartmentCalendar({ upcomingCountdowns, today, initialMonth }) {
           )}
 
           {isOctober2026 && <AclsAnnouncement />}
-          <section className="department-resources" aria-labelledby={`department-resources-${monthKey}`}>
-            <header className="department-resources-header">
-              <span>Reference library</span>
-              <h3 id={`department-resources-${monthKey}`}>Department meeting resources</h3>
-              <small>{monthLabel}</small>
-            </header>
-            {meetingNotes.map((notes) => <MeetingNotesCard notes={notes} onOpen={() => setActiveMeetingNotes(notes)} key={notes.id} />)}
-            {departmentResources.length > 0 ? (
-              <div className="department-resource-list">
-                {departmentResources.map((resource) => (
-                  <article className="department-resource-entry" key={resource.id}>
-                    <button
-                      className="department-resource-card"
-                      data-calendar-resource={resource.id}
-                      type="button"
-                      onClick={() => setActiveResource(resource)}
-                      aria-label={`Open ${resource.title} presentation, ${resource.slideTitles.length} slides`}
-                    >
-                      <span className="department-resource-cover">
-                        <img src={`${import.meta.env.BASE_URL}${resource.assetPath}/slide-01.webp`} alt="" />
-                        <i aria-hidden="true">View deck</i>
-                      </span>
-                      <span className="department-resource-copy">
-                        <small>Presentation · {resource.slideTitles.length} slides</small>
-                        <strong>{resource.title}</strong>
-                        <span>{resource.description}</span>
-                      </span>
-                      <b aria-hidden="true">Open →</b>
-                    </button>
-                    {resource.companionVideo && <div dangerouslySetInnerHTML={{ __html: fourHabitsVideoMarkup(resource.companionVideo) }} />}
-                  </article>
-                ))}
-              </div>
-            ) : meetingNotes.length ? null : (
-              <p className="department-resources-empty">No department meeting resources for this month.</p>
-            )}
-          </section>
+          {!resourcesFirst && resources}
         </aside>
       </div>
 
