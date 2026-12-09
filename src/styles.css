@@ -304,6 +304,10 @@ body.birthday-dialog-open, body.social-event-dialog-open { overflow: hidden; }
 .announcement-card h3 { margin: 0; color: var(--navy); font-size: 14px; line-height: 1.24; letter-spacing: -.01em; }
 .announcement-card > div > time { color: var(--muted); font-size: 10px; font-weight: 850; }
 .announcements-empty { margin: 14px; padding: 25px 16px; border: 1px dashed rgba(255, 255, 255, .24); border-radius: 12px; color: rgba(255, 255, 255, .68); font-size: 12px; font-weight: 750; line-height: 1.45; text-align: center; }
+.meeting-announcements { margin: 14px; padding: 15px 14px 15px 32px; display: grid; gap: 10px; border-radius: 12px; background: var(--white); color: var(--navy); font-size: 13px; line-height: 1.5; }
+.meeting-announcements li::marker { color: var(--way); }
+.meeting-announcements p { margin: 5px 0 0; }
+.meeting-announcements a { color: var(--way); font-weight: 800; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 2px; }
 .department-resources { border-top: 1px solid rgba(255, 255, 255, .16); background: rgba(5, 23, 39, .24); }
 .department-resources-header { padding: 18px 18px 12px; display: grid; gap: 5px; }
 .department-resources-header > span { color: #f3b847; font-size: 8px; font-weight: 950; letter-spacing: .15em; text-transform: uppercase; }

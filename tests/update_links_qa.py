@@ -1,5 +1,6 @@
 """Verify every published What's New link lands on visible current content."""
 import json
+from datetime import date
 import os
 import re
 import subprocess
@@ -32,8 +33,8 @@ def assert_arrival(page, key, destinations):
         section = 'orientation-' + target['section'].lower().replace(' ', '-')
         expect(page.locator(f'#{section}-tab')).to_have_attribute('aria-selected', 'true')
     if 'month' in target:
-        months = ['January','February','March','April','May','June','July','August','September','October','November','December']
-        expect(page.get_by_role('grid', name=f'{months[target["month"]]} 2026', exact=True)).to_be_visible()
+        month_label = date.fromisoformat(target['month'] + '-01').strftime('%B %Y')
+        expect(page.get_by_role('grid', name=month_label, exact=True)).to_be_visible()
     if key == 'bedside-egd-orders':
         heading = arrival.get_by_role('heading', name='Bedside EGD in the ICU or ER')
         assert heading.bounding_box()['y'] >= page.locator('.orientation-tools').evaluate('el => el.getBoundingClientRect().bottom') - 1

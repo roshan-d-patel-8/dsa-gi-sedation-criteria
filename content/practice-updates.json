@@ -1,5 +1,13 @@
 [
   {
+    "id": "2026-12-09-e2k-january-launch",
+    "date": "2026-12-09",
+    "title": "DSA GI moves to KP Compass on January 13",
+    "sourceReleases": ["0.59.0"],
+    "changes": ["DSA GI go-live moves from December 16, 2026 to Wednesday, January 13, 2027. The E2K launch site has the countdown and clinician guides."],
+    "targets": [["e2k-go-live", "e2k-launch-countdown", "december-meeting-announcements"]]
+  },
+  {
     "id": "2026-12-07-e2k-sending-faq",
     "date": "2026-12-07",
     "title": "E2K sending clinician FAQ",

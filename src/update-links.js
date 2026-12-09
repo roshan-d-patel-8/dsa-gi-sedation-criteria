@@ -20,7 +20,9 @@ export const updateDestinations = {
   "e2k-training": { label: "E2K training", tab: "e2k", selector: "#e2k-learn" },
   "e2k-escalations": { label: "E2K escalations", tab: "e2k", selector: "#e2k-help" },
   "e2k-faq": { label: "E2K FAQ", tab: "e2k", selector: "#e2k-faq" },
-  "e2k-go-live": { label: "December GI go-live", tab: "home", month: 11, selector: '[role="gridcell"][aria-label*="E2K — GI go-live"]' },
+  "e2k-launch-countdown": { label: "E2K launch site and countdown", tab: "e2k", selector: "#e2k-launch-countdown" },
+  "december-meeting-announcements": { label: "December department meeting announcements", tab: "home", month: "2026-12", selector: "#department-meeting-announcements" },
+  "e2k-go-live": { label: "January 13 GI go-live", tab: "home", month: "2027-01", selector: '[role="gridcell"][aria-label*="E2K — GI go-live"]' },
   "bedside-egd-orders": { label: "Procedures: ICU or ER bedside EGD", tab: "orientation", section: "Procedures", selector: "#bedside-egd-orders" },
   "bedside-egd-cancellation": { label: "Communication: case request cancellation pool", tab: "orientation", section: "Communication", selector: '.pool-copy-button[data-copy-value="P WCR GI APPT"]' },
   "mash-pharmacy-referral": { label: "Referrals: MASH pharmacotherapy", tab: "orientation", section: "Services", selector: "#mash-pharmacy-referral" },
@@ -33,7 +35,7 @@ export const updateDestinations = {
   "ergonomics": { label: "Ergonomics reference", tab: "orientation", section: "Ergonomics", selector: '[data-presentation-resource="gi-ergonomics"]' },
   "four-habits-video": { label: "Clinic: Four Habits video", tab: "orientation", section: "Clinic", selector: ".patient-communication-video" },
   "choosing-wisely-results": { label: "Choosing Wisely: graduation results", tab: "orientation", section: "Choosing Wisely", selector: ".cw-infographic-launch" },
-  "october-meeting-notes": { label: "October 2026 meeting notes", tab: "home", month: 9, selector: ".meeting-notes-card", action: "click", opened: ".meeting-notes-dialog" },
+  "october-meeting-notes": { label: "October 2026 meeting notes", tab: "home", month: "2026-10", selector: ".meeting-notes-card", action: "click", opened: ".meeting-notes-dialog" },
   "inbasket-coverage": { label: "In Basket Podlet Coverage", tab: "coverage", selector: ".inbasket-trigger", action: "click", opened: "#inbasket-coverage-panel" },
   "desktop-medicine": { label: "Desktop Medicine: pharmacy refill support", tab: "dtm", selector: ".dtm-hero" },
   "desktop-medicine-matrix": { label: "Desktop Medicine: medication matrix", tab: "dtm", selector: "#dtm-agreement-title" },
@@ -45,10 +47,10 @@ export const updateDestinations = {
   "outside-kp-referrals": { label: "Referrals: Outside KP Referrals", tab: "orientation", section: "Services", selector: ".topic-services-outside" },
   "podlets": { label: "MA–MD Podlets", tab: "coverage", selector: ".site-stack" },
   "medication-holds": { label: "Sedation: medication holds", tab: "sedation", selector: ".medication-trigger", action: "click", opened: "#medication-holds-panel" },
-  "september-hepatitis": { label: "September 2026: Immunotherapy-Induced Hepatitis", tab: "home", month: 8, selector: '[data-calendar-resource="immunotherapy-induced-hepatitis"]' },
-  "july-erbe": { label: "July 2026: ERBE presentation", tab: "home", month: 6, selector: '[data-calendar-resource="erbe-settings-and-upper-emr"]' },
-  "december-caring-moments": { label: "December 2026: Caring Moments presentation", tab: "home", month: 11, selector: '[data-calendar-resource="caring-moments"]' },
-  "september-four-habits": { label: "September 2026: Four Habits presentation", tab: "home", month: 8, selector: '[data-calendar-resource="four-habits"]' },
+  "september-hepatitis": { label: "September 2026: Immunotherapy-Induced Hepatitis", tab: "home", month: "2026-09", selector: '[data-calendar-resource="immunotherapy-induced-hepatitis"]' },
+  "july-erbe": { label: "July 2026: ERBE presentation", tab: "home", month: "2026-07", selector: '[data-calendar-resource="erbe-settings-and-upper-emr"]' },
+  "december-caring-moments": { label: "December 2026: Caring Moments presentation", tab: "home", month: "2026-12", selector: '[data-calendar-resource="caring-moments"]' },
+  "september-four-habits": { label: "September 2026: Four Habits presentation", tab: "home", month: "2026-09", selector: '[data-calendar-resource="four-habits"]' },
   "choosing-wisely-age-bands": { label: "Choosing Wisely: graduation age bands", tab: "orientation", section: "Choosing Wisely", selector: ".cw-decision-section" },
   "choosing-wisely": { label: "Choosing Wisely: colonoscopy graduation", tab: "orientation", section: "Choosing Wisely", selector: ".orientation-card" },
   "pool-party": { label: "Communication: Pool Party", tab: "orientation", section: "Communication", selector: ".orientation-pool-party" },
@@ -90,7 +92,7 @@ export function validateUpdateEntries(entries) {
         destinationHref(key);
         const destination = updateDestinations[key];
         if (!destination.label?.trim() || !tabs.has(destination.tab) || !destination.selector?.trim()) throw new Error(`${key}: supply a label, valid tab and exact section selector`);
-        if (destination.month !== undefined && (!Number.isInteger(destination.month) || destination.month < 0 || destination.month > 11)) throw new Error(`${key}: calendar month must be 0–11`);
+        if (destination.month !== undefined && (!/^\d{4}-(0[1-9]|1[0-2])$/.test(destination.month))) throw new Error(`${key}: calendar month must be YYYY-MM`);
       }
     });
   }

@@ -5,6 +5,12 @@ tags:
 
 # Changelog
 
+## 0.59.0 — 2026-12-09
+
+- Move DSA GI E2K go-live to January 13, 2027. Show the same Pacific-time countdown on the E2K landing page and add the update at the top of December’s announcements.
+- Extend the department calendar through January 2027 and keep events, announcements and resources scoped by year and month. The existing go-live link follows the new date.
+- Verified the E2K landing countdown, December launch link, January calendar marker, and Pacific midnight rollover at desktop and phone widths. The full visual suite stopped at the existing E2K change-log assertion.
+
 ## 0.58.0 — 2026-12-09
 
 - Add Caring Moments to the December 2026 department meeting resources. The existing browser viewer opens the 16 static slides with slide 1 as the cover. Link directly to the December resource.

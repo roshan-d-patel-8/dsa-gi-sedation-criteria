@@ -31,6 +31,7 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={"width": width, "height": 760}, has_touch=mobile)
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
+        page.clock.set_fixed_time("2026-12-09T12:00:00-08:00")
         page.goto(base)
         if mobile:
             page.locator("#e2k-tab").tap()
@@ -39,7 +40,8 @@ with sync_playwright() as p:
             page.keyboard.press("ArrowRight")
         guide = page.locator("#e2k-panel")
         expect(guide.get_by_role("heading", name="Choose your role")).to_be_visible()
-        expect(guide.locator("time")).to_have_attribute("datetime", "2026-12-16")
+        expect(guide.locator("time")).to_have_attribute("datetime", "2027-01-13")
+        expect(guide.locator(".e2k-days")).to_have_text("35 days to go")
         expect(guide.locator(".e2k-receiving")).to_be_in_viewport(ratio=.95)
         for img in guide.locator("img").all():
             assert img.evaluate("async e => { await e.decode(); return e.naturalWidth > 0 }")

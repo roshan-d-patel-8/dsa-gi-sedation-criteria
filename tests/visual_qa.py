@@ -131,7 +131,7 @@ def assert_home(page):
     assert page.get_by_text("The next markers on the map.", exact=True).count() == 0
     assert page.locator(".calendar-tab-icon").is_visible()
     today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
-    milestone_dates = ["2026-09-28", "2026-10-02", "2026-10-17", "2026-10-19", "2026-10-21", "2026-11-02", "2026-12-16"]
+    milestone_dates = ["2026-09-28", "2026-10-02", "2026-10-17", "2026-10-19", "2026-10-21", "2026-11-02", "2027-01-13"]
     upcoming_dates = [value for value in milestone_dates if date.fromisoformat(value) > today]
     assert page.locator(".countdown-card").count() == len(upcoming_dates)
     assert page.locator(".countdown-card time").evaluate_all("elements => elements.map(element => element.dateTime)") == upcoming_dates
@@ -148,7 +148,7 @@ def assert_home(page):
     assert page.get_by_text("Sheikah Slate", exact=False).count() == 0
     assert page.locator(".countdown-strip").get_by_text("Tom Haddad — last on-site day", exact=True).count() == 0
     assert page.locator(".countdown-strip").get_by_text("Thu · Sep 17, 2026", exact=True).count() == 0
-    if "2026-12-16" in upcoming_dates:
+    if "2027-01-13" in upcoming_dates:
         assert page.locator(".countdown-strip").get_by_role("button", name=re.compile("E2K — GI go-live")).is_visible()
     assert page.get_by_text("Rest of 2026", exact=True).count() == 0
     assert page.get_by_text("September—December", exact=True).count() == 0
@@ -484,13 +484,16 @@ def assert_calendar_navigation(page):
     next_month.click()
     assert page.get_by_role("grid", name="December 2026", exact=True).is_visible()
     assert page.locator(".calendar-controls").get_by_text("December 2026", exact=True).count() == 1
-    assert page.locator(".calendar-event-marker").count() == 1
-    assert page.get_by_role("gridcell", name="December 2026 16: E2K — GI go-live", exact=True).is_visible()
+    assert page.locator(".calendar-event-marker").count() == 0
     assert page.locator(".birthday-marker").count() == 1
+    assert page.locator(".meeting-announcements > li").first.get_by_text("E2K launch date change", exact=True).is_visible()
+    next_month.click()
+    january = page.get_by_role("grid", name="January 2027", exact=True)
+    assert january.get_by_role("gridcell", name="January 2027 13: E2K — GI go-live", exact=True).is_visible()
+    assert page.locator(".meeting-announcements, .department-resource-card").count() == 0
     assert next_month.is_disabled()
-    previous.click()
-    previous.click()
-    previous.click()
+    for _ in range(4):
+        previous.click()
     assert page.get_by_role("grid", name="September 2026", exact=True).is_visible()
     assert page.locator(".announcement-card").count() == 2
     assert page.locator(".department-resource-card").count() == 2
@@ -1375,4 +1378,4 @@ with sync_playwright() as playwright:
     assert not compact_mobile_errors, compact_mobile_errors
     browser.close()
 
-print("Visual QA passed: persistent upper-right zoom controls across all four primary pages, Home countdowns, the January–December 2026 calendar with month-aware announcements, department resources and GI birthdays, the maintained newest-first What’s New and browser navigation, the July 22-slide ERBE and September 19-slide Four Habits viewers with click, keyboard, touch, fullscreen, month-isolation, and focus behavior, Tom farewell cocktail event, all 12 Field Guide sections with nested accordions except the restored open Choosing Wisely layout, highlighted search matches with automatic accordion reveal, complete email and pool copy controls, Choosing Wisely with expandable infographic, Skills Day video with nine timestamp chapter links, podlet tooltips, portraits, and mobile layout.")
+print("Visual QA passed: persistent upper-right zoom controls across all four primary pages, Home countdowns, the January 2026–January 2027 calendar with month-aware announcements, department resources and GI birthdays, the maintained newest-first What’s New and browser navigation, the July 22-slide ERBE and September 19-slide Four Habits viewers with click, keyboard, touch, fullscreen, month-isolation, and focus behavior, Tom farewell cocktail event, all 12 Field Guide sections with nested accordions except the restored open Choosing Wisely layout, highlighted search matches with automatic accordion reveal, complete email and pool copy controls, Choosing Wisely with expandable infographic, Skills Day video with nine timestamp chapter links, podlet tooltips, portraits, and mobile layout.")

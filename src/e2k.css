@@ -12,6 +12,7 @@
 .e2k-date { border-left: 2px solid #71d3e7; padding-left: 16px; margin-left: auto; white-space: nowrap; }
 .e2k-date span { display: block; color: #ceebf7; font-size: .84rem; }
 .e2k-date time { font-weight: 750; }
+.e2k-days { display: block; width: fit-content; margin-top: 4px; padding: 2px 9px; border-radius: 6px; background: #c8edf4; color: #123d57; font-size: .82rem; }
 .e2k-picker { margin: 20px 0; }
 .e2k-choices,.e2k-context { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
 .e2k-page .e2k-choice { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; border-radius: 13px; overflow: hidden; border: 1px solid #a9c4d7; border-top: 4px solid #2476a5; padding: clamp(15px,2vw,24px); color: #113e63; background: #f5fbfe; text-decoration: none; }
@@ -57,7 +58,8 @@
   .e2k-mast > div:first-of-type { flex: 1 0 65%; }
   .e2k-mast h1 { font-size: 23px; }
   .e2k-mast p { font-size: .88rem; }
-  .e2k-date { display: flex; gap: 8px; align-items: center; padding: 0; border: none; margin: 4px 0 0; font-size: .9rem; }
+  .e2k-date { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; padding: 0; border: none; margin: 4px 0 0; font-size: .9rem; }
+  .e2k-days { margin: 0; }
   .e2k-layout,.e2k-context,.e2k-choices { grid-template-columns: minmax(0,1fr); }
   .e2k-choices { gap: 9px; }
   .e2k-page .e2k-choice { gap: 5px 10px; padding: 10px 14px; }

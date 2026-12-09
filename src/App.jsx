@@ -61,7 +61,7 @@ const companionSites = [
 ];
 
 const e2kMilestone = {
-  label: "E2K — GI go-live", date: "2026-12-16", displayDate: "Wed · Dec 16, 2026", tone: "way",
+  label: "E2K — GI go-live", date: "2027-01-13", displayDate: "Wed · Jan 13, 2027", tone: "way",
   href: "?tab=e2k", cta: "Open the E2K guide",
 };
 
@@ -136,7 +136,7 @@ const calendarArtEvents = [
 ];
 
 const monthlyAnnouncements = {
-  8: [
+  "2026-09": [
     {
       label: "Pharmacy Authorization form for Desktop Medicine",
       kind: "Reminder",
@@ -154,6 +154,21 @@ const monthlyAnnouncements = {
       month: "NOV",
       day: "05",
       tone: "save-date",
+    },
+  ],
+};
+
+const monthlyMeetingAnnouncements = {
+  "2026-12": [
+    {
+      title: "E2K launch date change",
+      presenter: "Roshan",
+      details: (
+        <p>
+          DSA GI go-live has moved to <strong><time dateTime={e2kMilestone.date}>{e2kMilestone.displayDate}</time></strong>.{" "}
+          <a href={e2kMilestone.href}>Open the E2K launch site</a>.
+        </p>
+      ),
     },
   ],
 };
@@ -187,7 +202,7 @@ function fourHabitsVideoMarkup(video = fourHabitsVideo) {
 }
 
 const monthlyDepartmentResources = {
-  6: [
+  "2026-07": [
     {
       id: "erbe-settings-and-upper-emr",
       title: "ERBE Settings and Upper EMR",
@@ -219,7 +234,7 @@ const monthlyDepartmentResources = {
       ],
     },
   ],
-  8: [
+  "2026-09": [
     {
       id: "four-habits",
       title: "The Four Habits",
@@ -272,7 +287,7 @@ const monthlyDepartmentResources = {
       ],
     },
   ],
-  11: [
+  "2026-12": [
     {
       id: "caring-moments",
       title: "Caring Moments",
@@ -623,10 +638,7 @@ function PresentationViewer({ resource, onClose }) {
   );
 }
 
-const calendarMonths = Array.from({ length: 12 }, (_, index) => index);
-function currentCalendarPosition() {
-  return new Date(pacificToday()).getUTCMonth();
-}
+const calendarMonths = Array.from({ length: 13 }, (_, index) => new Date(Date.UTC(2026, index, 1)).toISOString().slice(0, 7));
 const weekdayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 function CalendarPreview({ id, className, children, placement = "below" }) {
@@ -997,26 +1009,33 @@ function CountdownTiles({ items }) {
   );
 }
 
-function Calendar2026({ upcomingCountdowns, today, initialMonth }) {
+function DepartmentCalendar({ upcomingCountdowns, today, initialMonth }) {
   const todayDate = new Date(today).toISOString().slice(0, 10);
-  const [monthPosition, setMonthPosition] = useState(() => Number.isInteger(initialMonth) ? calendarMonths.indexOf(initialMonth) : currentCalendarPosition());
+  const [monthPosition, setMonthPosition] = useState(() => {
+    const requestedPosition = calendarMonths.indexOf(initialMonth);
+    return requestedPosition >= 0 ? requestedPosition : Math.max(0, calendarMonths.findLastIndex((month) => month <= todayDate.slice(0, 7)));
+  });
   const [activeResource, setActiveResource] = useState(null);
   const [activeBirthday, setActiveBirthday] = useState(null);
   const [activeSocialEvent, setActiveSocialEvent] = useState(null);
   const birthdayTriggerRef = useRef(null);
   const socialEventTriggerRef = useRef(null);
-  const monthIndex = calendarMonths[monthPosition];
-  const monthLabel = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" })
-    .format(new Date(Date.UTC(2026, monthIndex, 1)));
-  const leadingDays = new Date(Date.UTC(2026, monthIndex, 1)).getUTCDay();
-  const daysInMonth = new Date(Date.UTC(2026, monthIndex + 1, 0)).getUTCDate();
+  const monthKey = calendarMonths[monthPosition];
+  const [year, month] = monthKey.split("-").map(Number);
+  const monthStart = new Date(Date.UTC(year, month - 1, 1));
+  const monthLabel = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(monthStart);
+  const leadingDays = monthStart.getUTCDay();
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const cellCount = Math.ceil((leadingDays + daysInMonth) / 7) * 7;
-  const monthEvents = countdowns.filter(({ date }) => Number(date.slice(5, 7)) - 1 === monthIndex);
-  const monthBirthdays = birthdayEvents.filter(({ date }) => Number(date.slice(5, 7)) - 1 === monthIndex);
-  const monthSocialEvents = calendarArtEvents.filter(({ date }) => Number(date.slice(5, 7)) - 1 === monthIndex);
-  const announcements = monthlyAnnouncements[monthIndex] || [];
-  const departmentResources = monthlyDepartmentResources[monthIndex] || [];
-  const meetingNotes = monthIndex === 9 ? [octoberMeetingNotes] : [];
+  const monthEvents = countdowns.filter(({ date }) => date.slice(0, 7) === monthKey);
+  const monthBirthdays = birthdayEvents.filter(({ date }) => date.slice(0, 7) === monthKey);
+  const monthSocialEvents = calendarArtEvents.filter(({ date }) => date.slice(0, 7) === monthKey);
+  const announcements = monthlyAnnouncements[monthKey] || [];
+  const meetingAnnouncements = monthlyMeetingAnnouncements[monthKey] || [];
+  const announcementCount = announcements.length + meetingAnnouncements.length;
+  const departmentResources = monthlyDepartmentResources[monthKey] || [];
+  const isOctober2026 = monthKey === "2026-10";
+  const meetingNotes = isOctober2026 ? [octoberMeetingNotes] : [];
   const [activeMeetingNotes, setActiveMeetingNotes] = useState(null);
 
   function moveMonth(direction) {
@@ -1056,7 +1075,7 @@ function Calendar2026({ upcomingCountdowns, today, initialMonth }) {
 
   return (
     <section className="year-calendar" aria-labelledby="calendar-title" tabIndex="0" onKeyDown={handleCalendarKeyDown}>
-      <h2 id="calendar-title" className="sr-only">2026 calendar with monthly announcements and department meeting resources</h2>
+      <h2 id="calendar-title" className="sr-only">Calendar with monthly announcements and department meeting resources</h2>
       <CountdownTiles items={upcomingCountdowns} />
       <div className="calendar-main">
         <header className="calendar-header">
@@ -1072,7 +1091,7 @@ function Calendar2026({ upcomingCountdowns, today, initialMonth }) {
           {Array.from({ length: cellCount }, (_, index) => {
           const day = index - leadingDays + 1;
           if (day < 1 || day > daysInMonth) return <span className="calendar-day calendar-day-empty" aria-hidden="true" key={`empty-${index}`} />;
-          const date = `2026-${String(monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const date = `${monthKey}-${String(day).padStart(2, "0")}`;
           const events = monthEvents.filter((item) => item.date === date);
           const birthdays = monthBirthdays.filter((item) => item.date === date);
           const socials = monthSocialEvents.filter((item) => item.date === date);
@@ -1176,8 +1195,18 @@ function Calendar2026({ upcomingCountdowns, today, initialMonth }) {
           <header className="calendar-announcements-header">
             <span>Bulletin</span>
             <h2>Announcements</h2>
-            <small>{monthIndex === 9 ? "October meeting updates" : announcements.length ? `${announcements.length} items` : meetingNotes.length ? "Meeting notes available" : "All clear"}</small>
+            <small>{isOctober2026 ? "October meeting updates" : announcementCount ? `${announcementCount} ${announcementCount === 1 ? "item" : "items"}` : meetingNotes.length ? "Meeting notes available" : "All clear"}</small>
           </header>
+          {meetingAnnouncements.length > 0 && (
+            <ul id="department-meeting-announcements" className="meeting-announcements" aria-label="Department meeting announcements">
+              {meetingAnnouncements.map(({ title, presenter, details }) => (
+                <li key={title}>
+                  <strong>{title}</strong> ({presenter})
+                  {details}
+                </li>
+              ))}
+            </ul>
+          )}
           {announcements.length > 0 ? (
             <div className="announcement-list">
               {announcements.map((announcement) => (
@@ -1194,15 +1223,15 @@ function Calendar2026({ upcomingCountdowns, today, initialMonth }) {
                 </article>
               ))}
             </div>
-          ) : meetingNotes.length ? null : (
+          ) : !announcementCount && !meetingNotes.length && (
             <p className="announcements-empty">No announcements for this month.</p>
           )}
 
-          {monthIndex === 9 && <AclsAnnouncement />}
-          <section className="department-resources" aria-labelledby={`department-resources-${monthIndex}`}>
+          {isOctober2026 && <AclsAnnouncement />}
+          <section className="department-resources" aria-labelledby={`department-resources-${monthKey}`}>
             <header className="department-resources-header">
               <span>Reference library</span>
-              <h3 id={`department-resources-${monthIndex}`}>Department meeting resources</h3>
+              <h3 id={`department-resources-${monthKey}`}>Department meeting resources</h3>
               <small>{monthLabel}</small>
             </header>
             {meetingNotes.map((notes) => <MeetingNotesCard notes={notes} onOpen={() => setActiveMeetingNotes(notes)} key={notes.id} />)}
@@ -1276,16 +1305,14 @@ function CompanionLinks() {
   );
 }
 
-function HomePage({ initialMonth }) {
-  const today = usePacificToday();
-
+function HomePage({ initialMonth, today }) {
   const upcomingCountdowns = countdowns
     .map((item) => ({ ...item, days: daysUntil(item.date, today) }))
     .filter(({ days }) => days > 0);
 
   return (
     <main className="home-page" id="home-panel" role="tabpanel" aria-labelledby="home-tab">
-      <Calendar2026 upcomingCountdowns={upcomingCountdowns} today={today} initialMonth={initialMonth} />
+      <DepartmentCalendar key={initialMonth} upcomingCountdowns={upcomingCountdowns} today={today} initialMonth={initialMonth} />
     </main>
   );
 }
@@ -2068,7 +2095,7 @@ function createProcedureFoldout(doc, { code, title, description, className, node
 }
 
 function createErbeProcedureFoldout(doc) {
-  const resource = monthlyDepartmentResources[6][0];
+  const resource = monthlyDepartmentResources["2026-07"][0];
   const card = doc.createRange().createContextualFragment(`
     <button class="department-resource-card ergonomics-resource-card" type="button"
       data-presentation-resource="${resource.id}" aria-haspopup="dialog"
@@ -2846,7 +2873,7 @@ function OrientationMaterials({ initialSection }) {
 
   function handleOrientationContentClick(event) {
     const presentationButton = event.target.closest("[data-presentation-resource]");
-    const selectedPresentation = [ergonomicsPresentation, monthlyDepartmentResources[6][0]].find((resource) => resource.id === presentationButton?.dataset.presentationResource);
+    const selectedPresentation = [ergonomicsPresentation, monthlyDepartmentResources["2026-07"][0]].find((resource) => resource.id === presentationButton?.dataset.presentationResource);
     if (selectedPresentation) {
       setActivePresentation(selectedPresentation);
       return;
@@ -3269,6 +3296,7 @@ function ZoomControl({ zoom, onZoomChange }) {
 
 export default function App() {
   const initialLocation = useMemo(() => readSiteLocation(window.location.search), []);
+  const today = usePacificToday();
   const [activeTab, setActiveTab] = useState(initialLocation.tab);
   const [showChangeLog, setShowChangeLog] = useState(initialLocation.updates);
   const [destinationKey, setDestinationKey] = useState(initialLocation.destination);
@@ -3403,12 +3431,12 @@ export default function App() {
           {destinationError && <p className="section-link-status" role="status">This section could not be opened. Use the tabs above to continue.</p>}
           {showChangeLog ? <ChangeLogPage onClose={() => navigateChangeLog(false)} onOpenSection={navigateSection} /> : (
             <>
-              {activeTab === "home" && <HomePage initialMonth={destination?.month} />}
+              {activeTab === "home" && <HomePage initialMonth={destination?.month} today={today} />}
               {activeTab === "sedation" && <CriteriaMatrix />}
               {activeTab === "coverage" && <CoveragePodlets />}
               {activeTab === "orientation" && <OrientationMaterials initialSection={destination?.section} />}
               {activeTab === "dtm" && <DtmPage />}
-              {activeTab === "e2k" && <E2kPage milestone={e2kMilestone} destinationKey={destinationKey} role={destination?.e2kRole} navigate={navigateSection} />}
+              {activeTab === "e2k" && <E2kPage milestone={e2kMilestone} daysToLaunch={daysUntil(e2kMilestone.date, today)} destinationKey={destinationKey} role={destination?.e2kRole} navigate={navigateSection} />}
             </>
           )}
         </div>

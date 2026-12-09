@@ -91,7 +91,7 @@ function Escalations() {
   </section>;
 }
 
-export function E2kPage({ milestone, role, destinationKey, navigate }) {
+export function E2kPage({ milestone, daysToLaunch, role, destinationKey, navigate }) {
   const [image, setImage] = useState(null);
   const guide = guides[role];
   const index = destinationKey === "e2k-training" ? "training" : destinationKey === "e2k-faq" ? "faq" : "workflows";
@@ -135,7 +135,13 @@ export function E2kPage({ milestone, role, destinationKey, navigate }) {
       <header className="e2k-mast">
         <img src={import.meta.env.BASE_URL + "e2k-wordmark.svg"} width="300" height="124" alt="E2K" />
         <div><h1>From eConsult to KP Compass</h1><p>GI referrals and consults in HealthConnect</p></div>
-        <div className="e2k-date"><span>GI go-live</span><time dateTime={milestone.date}>{milestone.displayDate}</time></div>
+        <div className="e2k-date" id="e2k-launch-countdown">
+          <span>GI go-live</span>
+          <time dateTime={milestone.date}>{milestone.displayDate}</time>
+          {daysToLaunch >= 0 && (
+            <strong className="e2k-days">{daysToLaunch === 0 ? "Launch day" : `${daysToLaunch} ${daysToLaunch === 1 ? "day" : "days"} to go`}</strong>
+          )}
+        </div>
       </header>
       <section id={selectorId} className="e2k-picker">
         <h2>{index === "training" ? "Training by role" : index === "faq" ? "Frequently asked questions by role" : "Choose your role"}</h2>
