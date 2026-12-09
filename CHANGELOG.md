@@ -5,6 +5,11 @@ tags:
 
 # Changelog
 
+## 0.61.0 — 2026-12-09
+
+- Add eight bulleted December department meeting announcements with presenter assignments. The B/C call reminder links the existing DSA GI MDs listserv, and the Pleasanton triage instructions link the site’s existing eligibility reference.
+- Verified the announcement list, deep links, December placement, and Caring Moments viewer on desktop and phones. The full visual suite stopped at the existing E2K change-log assertion.
+
 ## 0.60.0 — 2026-12-09
 
 - Add the GI Holiday Party on December 19 at 6 p.m. to the December calendar. The tree marker opens the original portrait flyer with selectable event details. Add a direct event link.

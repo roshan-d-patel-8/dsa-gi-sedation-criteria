@@ -61,6 +61,7 @@ export const updateDestinations = {
   "facility-directory": { label: "Contacts: KPATHS Directory Access", tab: "orientation", section: "Contacts", selector: ".topic-contact-directory" },
   "field-guide": { label: "New Physician Orientation Field Guide", tab: "orientation", section: "Schedules", selector: ".orientation-page" },
   "mac-opioids": { label: "MAC: high-dose and long-acting narcotics", tab: "sedation", selector: "#criteria-mac .criteria-contrast" },
+  "pleasanton-criteria": { label: "Pleasanton exclusions", tab: "sedation", selector: "#criteria-pleasanton" },
   "sedation": { label: "Procedure Sedation Criteria", tab: "sedation", selector: "#sedation-panel" },
 };
 
