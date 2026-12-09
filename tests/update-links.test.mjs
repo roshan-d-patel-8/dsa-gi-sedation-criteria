@@ -25,4 +25,5 @@ test("archived presentations and meeting notes retain their assigned months", ()
   assert.equal(updateDestinations["september-four-habits"].month, 8);
   assert.equal(updateDestinations["september-hepatitis"].month, 8);
   assert.equal(updateDestinations["october-meeting-notes"].month, 9);
+  assert.equal(updateDestinations["december-caring-moments"].month, 11);
 });

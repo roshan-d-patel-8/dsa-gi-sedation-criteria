@@ -11,6 +11,8 @@ A compact, tabbed DSA GI clinical-operations reference. The primary Calendar tab
 
 [Open DSA GI Resources](https://roshan-d-patel-8.github.io/dsa-gi-sedation-criteria/)
 
+On 2026-12-09 Roshan confirmed public clearance for the complete *Caring Moments* holiday recognition presentation, including the displayed patient comments and clinician portraits. Open the [December 2026 department meeting resource](https://roshan-d-patel-8.github.io/dsa-gi-sedation-criteria/?section=december-caring-moments) to view all 16 slides. The browser viewer displays static WebP frames with slide 1 as the cover. The source PowerPoint, speaker notes, and intermediate PDF are excluded from publication.
+
 On 2026-11-25 Roshan requested the ICU/ER bedside EGD workflow in the Field Guide. Procedures covers routine orders and the prefilled-consent exception. Communication lists the scheduling pool for cancellation. Only workflow text was published.
 
 On 2026-11-25 Roshan requested publication of the MASH pharmacy referral workflow. Field Guide → Referrals lists the SmartPhrase and routing pool, and Communication → Pool Party provides the copyable pool address. The site publishes the workflow text only.

@@ -5,6 +5,11 @@ tags:
 
 # Changelog
 
+## 0.58.0 — 2026-12-09
+
+- Add Caring Moments to the December 2026 department meeting resources. The existing browser viewer opens the 16 static slides with slide 1 as the cover. Link directly to the December resource.
+- Verified all 16 slide images and the embedded viewer at 1440, 390, and 320 pixels. The build, unit tests, and existing section-link checks passed. The full visual suite stopped at a pre-existing assertion against the published E2K update copy.
+
 ## 0.57.1 — 2026-12-07
 
 - Correct the sending FAQ for the GI audience and show a de-identified Spotlight example. Move scheduling staff material to a separate internal PDF and retain the two clinician roles on the public site.

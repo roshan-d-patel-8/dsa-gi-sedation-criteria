@@ -272,6 +272,32 @@ const monthlyDepartmentResources = {
       ],
     },
   ],
+  11: [
+    {
+      id: "caring-moments",
+      title: "Caring Moments",
+      description: "Patient feedback recognizing the DSA Gastroenterology team.",
+      assetPath: "department-meeting-resources/2026-12/caring-moments",
+      slideTitles: [
+        "Caring Moments — DSA Gastroenterology",
+        "Caring Moments — Omar Al-Shuwaykh and Ahilan Arulanandan",
+        "Caring Moments — Aysha Aslam and Mariel Bailey",
+        "Caring Moments — Simon Chan and Steve Cheng",
+        "Caring Moments — Daniel Chung and Erina Foster",
+        "Caring Moments — Sanjay Garuda and Courtney Gonzales",
+        "Caring Moments — Jagrati Mathur and Maureen Morgan",
+        "Caring Moments — Chun Ouyang and Katharine Ozeki",
+        "Caring Moments — Anish Patel and Kirsten Regalia",
+        "Caring Moments — Suk Seo and Arun Suryaprasad",
+        "Caring Moments — Samuel Tesfay and Ying Wang",
+        "Our PAs — Sabrina Han, Megan Palsa, and Robbie Molden",
+        "More patient voices — Omar Al-Shuwaykh, Mariel Bailey, Simon Chan, and Daniel Chung",
+        "More patient voices — Erina Foster and Jagrati Mathur",
+        "More patient voices — Maureen Morgan and Chun Ouyang",
+        "More patient voices — Katharine Ozeki, Kirsten Regalia, and Samuel Tesfay",
+      ],
+    },
+  ],
 };
 
 function pacificToday() {
